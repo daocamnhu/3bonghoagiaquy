@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcard công thức · CalculusLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nunito:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/cl.css">
+<script src="../assets/js/cl.js" defer></script>
+</head>
+<body data-role="student" data-page="flashcards" data-base="../">
+<div id="topbar"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main>
+    <div class="pagehead">
+      <div>
+        <span class="pill pill--sm">Điểm nhấn sáng tạo · Flashcard</span>
+        <h1 class="mt-8">Thẻ công thức Giải tích</h1>
+        <p class="lead mt-8" style="max-width:640px">Lật thẻ để xem đáp án và ví dụ. Đánh dấu “Đã thuộc” để theo dõi tiến bộ ôn tập.</p>
+      </div>
+      <div class="pagehead-actions"><span class="pill pill--butter" id="fcount">Đã thuộc 4/10</span></div>
+    </div>
+
+    <div class="row gap-8 wrapflex" style="margin-bottom:16px">
+      <div class="tabs">
+        <button class="active">Tất cả</button><button>Đạo hàm</button><button>Tích phân</button><button>Giới hạn</button><button>Chuỗi</button>
+      </div>
+      <span class="small muted strong" style="margin-left:auto">Phím tắt: <span class="kbd">Space</span> lật thẻ · <span class="kbd">←</span><span class="kbd">→</span> chuyển thẻ</span>
+    </div>
+
+    <div class="split23" style="grid-template-columns:1.5fr 1fr">
+      <div>
+        <div class="flipwrap" style="margin-bottom:14px">
+          <div class="flipcard" id="flipcard" role="button" tabindex="0" aria-label="Lật thẻ công thức">
+            <div class="flipface flipface--front">
+              <span class="tag pill pill--sm" id="ftag">Đạo hàm</span>
+              <div class="q" id="fq">(xⁿ)′ = ?</div>
+              <div class="hintline">Bấm vào thẻ (hoặc phím Space) để xem đáp án</div>
+              <span class="sticker" data-doodle="star" style="width:34px;left:22px;bottom:20px;rotate:-12deg"></span>
+              <span class="sticker" data-doodle="sparkle" style="width:28px;right:24px;top:22px"></span>
+            </div>
+            <div class="flipface flipface--back">
+              <span class="tag pill pill--sm pill--blue">Đáp án &amp; ví dụ</span>
+              <div class="a" id="fa">n·xⁿ⁻¹</div>
+              <p class="small strong" style="color:var(--ink-2)" id="fex">Ví dụ: (x⁵)′ = 5x⁴</p>
+              <span class="sticker" data-doodle="sun" style="width:42px;right:18px;top:16px"></span>
+            </div>
+          </div>
+        </div>
+        <div class="row between wrapflex gap-8">
+          <button class="btn btn--ghost btn--sm" id="fprev" type="button">← Trước</button>
+          <span class="small strong muted" id="fidx">Thẻ 1/10</span>
+          <div class="row gap-8">
+            <button class="btn btn--pink btn--sm" id="fflip" type="button">Lật thẻ</button>
+            <button class="btn btn--ghost btn--sm" id="fnext" type="button">Sau →</button>
+          </div>
+        </div>
+        <div class="row gap-8 mt-16">
+          <button class="btn btn--ghost btn--sm" type="button">↻ Ôn lại sau</button>
+          <button class="btn btn--sm" id="fknown" type="button" style="background:var(--mint-100)">✓ Đánh dấu đã thuộc</button>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <div class="card-head"><h3>Tiến độ ôn tập</h3><span class="chip chip--pink">Hôm nay</span></div>
+          <div class="row between small strong"><span id="fprog">4/10 thẻ đã thuộc</span><span class="muted">40%</span></div>
+          <div class="meter" style="margin:8px 0 10px"><i id="fbar" style="width:40%"></i></div>
+          <button class="btn btn--quiet btn--sm" type="button" style="padding-left:0">Đặt lại tiến độ</button>
+        </div>
+
+        <div class="card card--lav mt-16">
+          <div class="row between"><h3 class="h-3">Câu đố nhanh</h3><span class="chip chip--plain" style="background:#fff">1 câu</span></div>
+          <p class="small strong mt-8" style="color:var(--ink-2)"><span class="formula formula--blue" style="padding:3px 8px;font-size:.9rem">∫ eˣ dx</span> bằng:</p>
+          <div class="stack gap-8 mt-8">
+            <button class="option" style="padding:9px 12px"><span class="letter" style="width:26px;height:26px;font-size:.75rem">A</span> eˣ + C</button>
+            <button class="option" style="padding:9px 12px"><span class="letter" style="width:26px;height:26px;font-size:.75rem">B</span> x·eˣ + C</button>
+            <button class="option" style="padding:9px 12px"><span class="letter" style="width:26px;height:26px;font-size:.75rem">C</span> eˣ/x + C</button>
+            <button class="option" style="padding:9px 12px"><span class="letter" style="width:26px;height:26px;font-size:.75rem">D</span> ln x + C</button>
+          </div>
+        </div>
+
+        <div class="note mt-16">Mẹo: dùng phím <span class="kbd">Space</span> để lật, <span class="kbd">←</span> <span class="kbd">→</span> để chuyển thẻ.</div>
+      </aside>
+    </div>
+  </main>
+</div>
+</body>
+</html>

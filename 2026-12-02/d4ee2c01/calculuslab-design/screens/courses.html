@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khóa học · CalculusLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nunito:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/cl.css">
+<script src="../assets/js/cl.js" defer></script>
+</head>
+<body data-role="guest" data-page="courses" data-base="../">
+<div id="topbar"></div>
+
+<main class="wrap" style="padding-top:26px">
+  <div class="pagehead">
+    <div>
+      <span class="pill pill--sm">Giáo trình số</span>
+      <h1 class="mt-8">Khóa học</h1>
+      <p class="lead mt-8" style="max-width:620px">Chọn khóa phù hợp, xem đề cương (syllabus) và đăng ký tham gia.</p>
+    </div>
+    <span class="sticker" data-doodle="sparkle" style="width:40px;position:static;margin-left:auto"></span>
+  </div>
+
+  <div class="filterrow">
+    <div class="tabs" data-tabs="#courseList">
+      <button data-tab="all" class="active">Tất cả <span class="count">3</span></button>
+      <button data-tab="active">Đang mở <span class="count">2</span></button>
+      <button data-tab="archived">Lưu trữ <span class="count">1</span></button>
+    </div>
+    <span class="small muted strong" style="margin-left:auto">Học kỳ I · 2026–2027</span>
+  </div>
+
+  <div class="grid-cards" id="courseList">
+    <article class="card" data-tab-item="active" style="display:flex;flex-direction:column;gap:10px">
+      <div class="row between">
+        <span class="brand-mark" style="width:54px;height:54px;border-radius:18px;font-size:1.8rem;background:linear-gradient(150deg,#FFB7D3,#F974A6)">∫</span>
+        <span class="chip chip--ok">Đang mở</span>
+      </div>
+      <div class="small muted strong">MAT101 · Học kỳ I · 2026–2027</div>
+      <h3 class="h-2">Giải tích 1</h3>
+      <p class="small" style="font-weight:600;color:var(--ink-2)">Giới hạn, đạo hàm, tích phân và ứng dụng. Học liệu có đồ thị tương tác.</p>
+      <div class="row gap-12 small muted strong" style="margin-top:2px">
+        <span class="row gap-4"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/></svg> 4 chương</span>
+        <span class="row gap-4"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> 12 bài giảng</span>
+      </div>
+      <div class="row gap-8 mt-8">
+        <a class="btn btn--pink btn--sm" href="lesson.html">Xem đề cương</a>
+        <a class="btn btn--hot btn--sm" href="auth.html">Đăng ký</a>
+      </div>
+    </article>
+
+    <article class="card" data-tab-item="active" style="display:flex;flex-direction:column;gap:10px">
+      <div class="row between">
+        <span class="brand-mark" style="width:54px;height:54px;border-radius:18px;font-size:1.8rem;background:linear-gradient(150deg,#A9DCFC,#79C9FA)">∂</span>
+        <span class="chip chip--ok">Đang mở</span>
+      </div>
+      <div class="small muted strong">MAT102 · Học kỳ II · 2026–2027</div>
+      <h3 class="h-2">Giải tích 2</h3>
+      <p class="small" style="font-weight:600;color:var(--ink-2)">Tích phân bội, phương trình vi phân và chuỗi hàm.</p>
+      <div class="row gap-12 small muted strong" style="margin-top:2px">
+        <span class="row gap-4"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/></svg> 3 chương</span>
+        <span class="row gap-4"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> 8 bài giảng</span>
+      </div>
+      <div class="row gap-8 mt-8">
+        <a class="btn btn--pink btn--sm" href="lesson.html">Xem đề cương</a>
+        <a class="btn btn--hot btn--sm" href="auth.html">Đăng ký</a>
+      </div>
+    </article>
+
+    <article class="card" data-tab-item="archived" style="display:flex;flex-direction:column;gap:10px;background:#FCFAFB;opacity:.85">
+      <div class="row between">
+        <span class="brand-mark" style="width:54px;height:54px;border-radius:18px;font-size:1.8rem;background:linear-gradient(150deg,#E2D9FC,#C9B8F5)">Σ</span>
+        <span class="chip chip--neutral">Lưu trữ</span>
+      </div>
+      <div class="small muted strong">MAT101 · Học kỳ I · 2025–2026</div>
+      <h3 class="h-2">Giải tích 1 (lưu trữ)</h3>
+      <p class="small" style="font-weight:600;color:var(--ink-2)">Bản lưu trữ của học kỳ trước, chỉ đọc.</p>
+      <div class="row gap-12 small muted strong" style="margin-top:2px">
+        <span class="row gap-4"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/></svg> 4 chương</span>
+        <span class="row gap-4"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> 10 bài giảng</span>
+      </div>
+      <div class="row gap-8 mt-8">
+        <button class="btn btn--ghost btn--sm" disabled>Đã lưu trữ</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="row between mt-24">
+    <span class="small muted strong">Hiển thị 3/3 khóa học.</span>
+    <div class="row gap-8">
+      <span class="pill pill--sm pill--ghost">Trang 1 / 1</span>
+    </div>
+  </div>
+</main>
+</body>
+</html>

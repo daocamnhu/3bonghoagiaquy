@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Guidelines · CalculusLab Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nunito:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/cl.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<script src="../assets/js/cl.js" defer></script>
+</head>
+<body class="docsbody" data-role="docs" data-page="ui-guidelines" data-base="../">
+<div id="topbar"></div>
+<div class="docwrap">
+
+  <section class="doc-hero">
+    <span class="pill pill--sm" style="background:#fff">DOC 07 · Hệ thống thiết kế</span>
+    <h1>UI Guidelines</h1>
+    <p>Bộ quy tắc màu sắc, chữ, khoảng cách, thành phần và chuyển động — chuyển thể từ trang Canva mẫu sang giao diện web. Mọi màn hình trong prototype đều tuân theo tài liệu này.</p>
+    <div class="doc-badges">
+      <span class="pill pill--sm">Pastel scrapbook</span>
+      <span class="pill pill--sm">Baloo 2 + Nunito</span>
+      <span class="pill pill--sm">Bo tròn lớn</span>
+      <span class="pill pill--sm">Sticker &amp; doodle</span>
+    </div>
+    <span class="sticker" data-doodle="sparkle" style="width:42px;right:44px;top:28px"></span>
+    <span class="sticker" data-doodle="sun" style="width:64px;right:104px;top:64px"></span>
+  </section>
+
+  <div class="docsgrid">
+    <aside class="doctoc">
+      <h4>Trên trang này</h4>
+      <a href="#u1">Màu sắc</a>
+      <a href="#u2">Kiểu chữ</a>
+      <a href="#u3">Khoảng cách &amp; bo góc</a>
+      <a href="#u4">Nút &amp; nhãn</a>
+      <a href="#u5">Thẻ &amp; biểu mẫu</a>
+      <a href="#u6">Icon &amp; doodle</a>
+      <a href="#u7">Chuyển động</a>
+      <a href="#u8">Giọng điệu</a>
+      <a href="#u9">Nên / Không nên</a>
+      <div class="sep"></div>
+      <a href="responsive.html">← Responsive</a>
+      <a href="states.html">States →</a>
+    </aside>
+
+    <div class="docs-main">
+      <section class="docsec" id="u1">
+        <h2><span class="numchip">01</span> Màu sắc</h2>
+        <p class="sub">Hồng là màu chủ đạo; xanh trời là màu phụ; vàng bơ, tím oải hương và mint dùng cho ngữ cảnh.</p>
+        <div class="swgrid">
+          <div class="swatch"><div class="col" style="background:#FF55B1"></div><div class="meta"><strong>Hot pink</strong><code>#FF55B1</code></div></div>
+          <div class="swatch"><div class="col" style="background:#F974A6"></div><div class="meta"><strong>Pink 600</strong><code>#F974A6</code></div></div>
+          <div class="swatch"><div class="col" style="background:#FFA5C6"></div><div class="meta"><strong>Bubblegum</strong><code>#FFA5C6</code></div></div>
+          <div class="swatch"><div class="col" style="background:#F8C8DC"></div><div class="meta"><strong>Pink 200</strong><code>#F8C8DC</code></div></div>
+          <div class="swatch"><div class="col" style="background:#FDE3ED"></div><div class="meta"><strong>Pink 100</strong><code>#FDE3ED</code></div></div>
+          <div class="swatch"><div class="col" style="background:#FFF1F2"></div><div class="meta"><strong>Blush</strong><code>#FFF1F2</code></div></div>
+          <div class="swatch"><div class="col" style="background:#79C9FA"></div><div class="meta"><strong>Sky blue</strong><code>#79C9FA</code></div></div>
+          <div class="swatch"><div class="col" style="background:#CFEBFE"></div><div class="meta"><strong>Blue 200</strong><code>#CFEBFE</code></div></div>
+          <div class="swatch"><div class="col" style="background:#C9B8F5"></div><div class="meta"><strong>Lavender</strong><code>#C9B8F5</code></div></div>
+          <div class="swatch"><div class="col" style="background:#FFE9A8"></div><div class="meta"><strong>Butter</strong><code>#FFE9A8</code></div></div>
+          <div class="swatch"><div class="col" style="background:#9FE3C6"></div><div class="meta"><strong>Mint</strong><code>#9FE3C6</code></div></div>
+          <div class="swatch"><div class="col" style="background:#1E1723"></div><div class="meta"><strong>Ink</strong><code>#1E1723</code></div></div>
+        </div>
+        <h3>Vai trò màu</h3>
+        <div class="scroll-x">
+          <table>
+            <thead><tr><th>Màu</th><th>Dùng cho</th><th>Không dùng cho</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Hot pink</strong></td><td>CTA chính, tiêu đề hero, điểm nhấn số liệu</td><td>Nền diện rộng, chữ mảnh</td></tr>
+              <tr><td><strong>Sky blue</strong></td><td>Hành động phụ, liên kết, biểu đồ so sánh</td><td>Trạng thái lỗi</td></tr>
+              <tr><td><strong>Butter</strong></td><td>Cảnh báo nhẹ, chờ chấm, gợi ý</td><td>Nút hành động chính</td></tr>
+              <tr><td><strong>Mint</strong></td><td>Trạng thái thành công, đã đạt</td><td>Nội dung nhấn mạnh</td></tr>
+              <tr><td><strong>Lavender</strong></td><td>Vai trò giảng viên, khối thông tin phụ</td><td>Chữ trên nền tối</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px">Chữ trên nền pastel luôn dùng <strong>Ink #1E1723</strong> hoặc <strong>#4A4040</strong>, không dùng trắng trừ nút pink đậm và ảnh bìa.</p>
+      </section>
+
+      <section class="docsec" id="u2">
+        <h2><span class="numchip">02</span> Kiểu chữ</h2>
+        <p class="sub">Hai font, ba vai trò. Tiêu đề “ôm” chữ, nội dung thoáng và dễ đọc.</p>
+        <div class="typerow">
+          <span class="spec">Display / 800 · Baloo 2</span>
+          <span class="demo" style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.1;color:var(--pink)">Học Giải tích bằng cách nhìn thấy nó</span>
+        </div>
+        <div class="typerow">
+          <span class="spec">H1 / 2rem · 700</span>
+          <span class="demo" style="font-family:var(--font-display);font-weight:700;font-size:2rem">Bảng điểm của tôi</span>
+        </div>
+        <div class="typerow">
+          <span class="spec">H2 / 1.4rem · 700</span>
+          <span class="demo" style="font-family:var(--font-display);font-weight:700;font-size:1.4rem">Bài giảng mới nhất</span>
+        </div>
+        <div class="typerow">
+          <span class="spec">H3 / 1.05rem · 700</span>
+          <span class="demo" style="font-family:var(--font-display);font-weight:700;font-size:1.05rem">Đồ thị hàm số động</span>
+        </div>
+        <div class="typerow">
+          <span class="spec">Body / .95rem · Nunito 600</span>
+          <span class="demo" style="font-weight:600;font-size:.95rem;color:var(--ink-2);line-height:1.7">Kéo thanh trượt để xem tiếp tuyến thay đổi theo điểm x₀. Hệ số góc của tiếp tuyến chính là f′(x₀).</span>
+        </div>
+        <div class="typerow">
+          <span class="spec">Small / .8rem · 700</span>
+          <span class="demo" style="font-weight:700;font-size:.8rem;color:var(--muted)">Cập nhật 2 phút trước · 5/8 bài đã học</span>
+        </div>
+        <div class="typerow">
+          <span class="spec">Label / .72rem · 700</span>
+          <span class="demo label">Điểm nhấn sáng tạo</span>
+        </div>
+        <div class="typerow">
+          <span class="spec">Math / Cambria Math</span>
+          <span class="demo formula" style="display:inline-block">∫ u·dv = u·v − ∫ v·du</span>
+        </div>
+        <div class="caloutline" style="margin-top:14px">Cỡ chữ tối thiểu cho nội dung: 14px. Dòng dài tối đa 72 ký tự. Không dùng chữ in hoa cho đoạn văn; chỉ dùng cho nhãn nhỏ với letter-spacing 0.1–0.14em.</div>
+      </section>
+
+      <section class="docsec" id="u3">
+        <h2><span class="numchip">03</span> Khoảng cách &amp; bo góc</h2>
+        <div class="tokens">
+          <div class="token"><b>4</b><span>--s1 · icon gap</span></div>
+          <div class="token"><b>8</b><span>--s2 · chip gap</span></div>
+          <div class="token"><b>12</b><span>--s3 · trong thẻ</span></div>
+          <div class="token"><b>16</b><span>--s4 · giữa thẻ</span></div>
+          <div class="token"><b>24</b><span>--s5 · giữa nhóm</span></div>
+          <div class="token"><b>28</b><span>--s6 · gutter</span></div>
+          <div class="token"><b>28px</b><span>--r-card</span></div>
+          <div class="token"><b>999px</b><span>--r-pill</span></div>
+        </div>
+        <h3>Đổ bóng</h3>
+        <div class="shadowdemo">
+          <div style="box-shadow:0 18px 40px -26px rgba(120,60,90,.35)">Thẻ mềm</div>
+          <div style="box-shadow:0 22px 48px -24px rgba(120,60,90,.45)">Hero / panel</div>
+          <div style="box-shadow:0 10px 22px -12px rgba(120,60,90,.4)">Pill nổi</div>
+          <div style="border:2px solid #F2DCE7">Viền thay bóng</div>
+        </div>
+        <p style="margin-top:12px">Quy tắc: bóng chỉ dùng để tách khối lớn khỏi nền; thành phần nhỏ dùng viền 2px màu <span class="kbd">#F2DCE7</span>. Không lồng quá 2 lớp bóng.</p>
+      </section>
+
+      <section class="docsec" id="u4">
+        <h2><span class="numchip">04</span> Nút &amp; nhãn</h2>
+        <p class="sub">Nút chính dạng viên thuốc, đậm; nút phụ nền trắng viền hồng nhạt.</p>
+        <div class="preview">
+          <button class="btn btn--hot btn--sm">Trải nghiệm ngay</button>
+          <button class="btn btn--pink btn--sm">Học ngay</button>
+          <button class="btn btn--ghost btn--sm">Xem gallery</button>
+          <button class="btn btn--quiet btn--sm">Bỏ qua</button>
+        </div>
+        <div class="preview" style="margin-top:10px">
+          <span class="pill pill--sm">Mặc định</span>
+          <span class="pill pill--sm" style="background:var(--pink-200)">Đang chọn</span>
+          <span class="pill pill--sm pill--blue">Giảng viên</span>
+          <span class="pill pill--sm pill--butter">Chờ chấm</span>
+          <span class="pill pill--sm pill--lav">Quản trị</span>
+        </div>
+        <div class="preview" style="margin-top:10px">
+          <span class="chip chip--ok">Đã chấm</span>
+          <span class="chip chip--warn">Cần hỗ trợ</span>
+          <span class="chip chip--bad">Bị khóa</span>
+          <span class="chip chip--info">Thông tin</span>
+          <span class="chip chip--neutral">Trung tính</span>
+        </div>
+        <div class="scroll-x" style="margin-top:12px">
+          <table>
+            <thead><tr><th>Thành phần</th><th>Cao</th><th>Bo góc</th><th>Ghi chú</th></tr></thead>
+            <tbody>
+              <tr><td>Nút thường</td><td>44px</td><td>999px</td><td>Vùng chạm tối thiểu</td></tr>
+              <tr><td>Nút nhỏ</td><td>36px</td><td>999px</td><td>Chỉ trong bảng / toolbar</td></tr>
+              <tr><td>Pill chọn</td><td>32px</td><td>999px</td><td>Tab lọc, chọn vai trò</td></tr>
+              <tr><td>Icon button</td><td>36–40px</td><td>50%</td><td>Có aria-label bắt buộc</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="docsec" id="u5">
+        <h2><span class="numchip">05</span> Thẻ &amp; biểu mẫu</h2>
+        <div class="split2">
+          <div class="card card--pink">
+            <div class="card-head"><h3 class="h-3">Thẻ màu</h3><span class="chip chip--plain" style="background:#fff">Pink</span></div>
+            <p class="small strong" style="color:var(--ink-2)">Dùng cho khối điểm nhấn: 1 ý, 1 hành động. Không đặt quá 6 dòng chữ.</p>
+            <a class="cardlink" href="#" onclick="return false" style="color:var(--ink)">Học ngay <i>→</i></a>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3 class="h-3">Thẻ trắng</h3><span class="chip chip--plain">Mặc định</span></div>
+            <p class="small strong" style="color:var(--ink-2)">Dùng cho nội dung dữ liệu: bảng, biểu đồ, form. Viền 2px, bóng mềm, bo 28px.</p>
+            <div class="meter" style="margin-top:8px"><i style="width:68%"></i></div>
+          </div>
+        </div>
+        <div class="preview preview--stack" style="margin-top:12px">
+          <div class="field" style="width:100%;max-width:360px;margin:0">
+            <label for="uEmail">Email</label>
+            <input class="input" id="uEmail" placeholder="ten@student.edu.vn">
+            <span class="hint">Dùng email trường cấp.</span>
+          </div>
+          <div class="field" style="width:100%;max-width:360px;margin:0">
+            <label for="uErr">Mã số sinh viên</label>
+            <input class="input input--err" id="uErr" value="25511">
+            <span class="err">Mã số phải gồm 10 chữ số.</span>
+          </div>
+        </div>
+        <p style="margin-top:10px">Nhãn form đặt phía trên, luôn hiển thị; lỗi nằm ngay dưới trường và dùng màu đỏ dịu, không chỉ dựa vào viền.</p>
+      </section>
+
+      <section class="docsec" id="u6">
+        <h2><span class="numchip">06</span> Icon &amp; doodle</h2>
+        <p class="sub">Icon nét 2px, đầu tròn — đồng bộ với doodle tay vẽ của Canva.</p>
+        <div class="preview" style="gap:16px">
+          <span style="width:44px;height:44px;border-radius:14px;background:var(--pink-100);display:grid;place-items:center;color:#C22F4A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <span style="width:44px;height:44px;border-radius:14px;background:var(--blue-100);display:grid;place-items:center;color:var(--info)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
+          <span style="width:44px;height:44px;border-radius:14px;background:var(--lav-100);display:grid;place-items:center;color:#6B4BB8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l1.9-4.9a8.4 8.4 0 0 1-.9-4A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg></span>
+          <span style="width:44px;height:44px;border-radius:14px;background:var(--butter-100);display:grid;place-items:center;color:var(--warn)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></span>
+          <span style="width:44px;height:44px;border-radius:14px;background:var(--mint-100);display:grid;place-items:center;color:#178A5B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        </div>
+        <div class="row gap-16 wrapflex" style="margin-top:14px;align-items:flex-end">
+          <span class="sticker" style="position:static;width:56px" data-doodle="sun"></span>
+          <span class="sticker" style="position:static;width:64px" data-doodle="star"></span>
+          <span class="sticker" style="position:static;width:70px" data-doodle="cloud"></span>
+          <span class="sticker" style="position:static;width:70px" data-doodle="rainbow"></span>
+          <span class="sticker" style="position:static;width:50px" data-doodle="sparkle"></span>
+          <span class="sticker" style="position:static;width:64px" data-doodle="arrowcurve"></span>
+        </div>
+        <p style="margin-top:10px">Sticker dùng tối đa 4 chi tiết mỗi khung nhìn, đặt ở góc và không che nội dung. Không dùng doodle cho biểu tượng chức năng (nút, menu) — chức năng dùng icon nét.</p>
+      </section>
+
+      <section class="docsec" id="u7">
+        <h2><span class="numchip">07</span> Chuyển động</h2>
+        <div class="rulegrid">
+          <div class="rulecard"><h4>Nhanh · 150ms</h4><p>Hover nút, đổi màu pill, focus ring. Easing ease-out.</p></div>
+          <div class="rulecard"><h4>Vừa · 220ms</h4><p>Mở tab, hiện toast, gập/mở khối. Không dùng cho nội dung dài.</p></div>
+          <div class="rulecard"><h4>Lật thẻ · 500ms</h4><p>Chỉ flashcard; tôn trọng <span class="kbd">prefers-reduced-motion</span>.</p></div>
+        </div>
+        <p style="margin-top:10px">Không tự chạy animation nền liên tục, trừ shimmer skeleton khi đang tải. Mọi chuyển động phải có mục đích: phản hồi, định hướng hoặc giải thích.</p>
+      </section>
+
+      <section class="docsec" id="u8">
+        <h2><span class="numchip">08</span> Giọng điệu</h2>
+        <ul class="doclist">
+          <li>Thân thiện nhưng ngắn gọn: “Em xem lại bước 3 nhé” thay vì “Học sinh cần kiểm tra lại bước 3”.</li>
+          <li>Xưng “bạn” với khách, “em” với sinh viên, “thầy/cô” với giảng viên trong ngữ cảnh hội thoại.</li>
+          <li>Nút dùng động từ hành động: “Học ngay”, “Công bố điểm”, “Xuất bản bài giảng”.</li>
+          <li>Lỗi nói việc cần làm: “Không tải được bảng điểm. Thử lại.”</li>
+          <li>Không dùng emoji trong nội dung chức năng; doodle đã đảm nhận sự vui nhộn.</li>
+        </ul>
+      </section>
+
+      <section class="docsec" id="u9">
+        <h2><span class="numchip">09</span> Nên / Không nên</h2>
+        <div class="do-dont">
+          <div class="dd dd--do">
+            <h4>✓ Nên</h4>
+            <ul>
+              <li>Dùng 1 CTA chính mỗi khối; phụ tối đa 1 nút ghost.</li>
+              <li>Giữ tiêu đề ngắn, xuống dòng có chủ đích.</li>
+              <li>Dùng màu để phân loại (vai trò, trạng thái), không để trang trí thuần.</li>
+              <li>Đặt số liệu quan trọng trong pill hoặc thẻ màu.</li>
+            </ul>
+          </div>
+          <div class="dd dd--dont">
+            <h4>✕ Không nên</h4>
+            <ul>
+              <li>Không trộn quá 3 màu đậm trong một khung nhìn.</li>
+              <li>Không dùng chữ nghiêng cho đoạn dài.</li>
+              <li>Không đặt nút cùng cấp cạnh nhau với hai màu đậm.</li>
+              <li>Không dùng bóng đen cứng hoặc gradient tối.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="row between wrapflex gap-10">
+        <a class="cardlink" href="responsive.html">← Responsive</a>
+        <a class="cardlink" href="states.html">Tiếp: Loading / Empty / Error →</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

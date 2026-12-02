@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thông báo &amp; trạng thái · CalculusLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nunito:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/cl.css">
+<script src="../assets/js/cl.js" defer></script>
+</head>
+<body data-role="student" data-page="notifications" data-base="../">
+<div id="topbar"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main>
+    <div class="pagehead">
+      <div>
+        <span class="pill pill--sm">Dùng chung · Cập nhật 2 phút trước</span>
+        <h1 class="mt-8">Thông báo &amp; trạng thái</h1>
+        <p class="lead mt-8" style="max-width:640px">Bài chấm mới, nhắc nhở hạn nộp và tin nhắn từ giảng viên. Trang này cũng minh hoạ các trạng thái tải, trống và lỗi.</p>
+      </div>
+      <div class="pagehead-actions">
+        <button class="btn btn--ghost btn--sm" type="button">Đánh dấu tất cả đã đọc</button>
+        <a class="btn btn--hot btn--sm" href="chat.html">Mở trò chuyện</a>
+      </div>
+    </div>
+
+    <div class="row gap-8 wrapflex" style="margin-bottom:14px">
+      <div class="tabs">
+        <button class="active">Tất cả <span class="chip chip--pink" style="margin-left:4px">4</span></button>
+        <button>Chưa đọc</button>
+        <button>Bài tập</button>
+        <button>Hệ thống</button>
+      </div>
+      <span class="pill pill--sm pill--butter" style="margin-left:auto">4 thông báo chưa đọc</span>
+    </div>
+
+    <div id="notifError" class="card hide" style="border-color:#F6C9D4;background:#FFF6F8;margin-bottom:14px">
+      <div class="row gap-12" style="align-items:flex-start">
+        <span class="stat__icon" style="position:static;background:var(--danger-bg);color:var(--danger)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
+        <div class="grow">
+          <strong class="small">Không tải được thông báo mới</strong>
+          <p class="small muted" style="font-weight:600;margin-top:2px">Đang hiển thị bản lưu gần nhất. Kiểm tra kết nối và thử lại.</p>
+        </div>
+        <button class="btn btn--ghost btn--sm" type="button">Thử lại</button>
+      </div>
+    </div>
+
+    <div class="split23" style="grid-template-columns:1.6fr 1fr;align-items:start">
+      <div>
+        <div class="stack gap-10" id="notifList">
+          <div class="card" style="padding:14px 16px;border-color:var(--pink-200);background:#FFF8FB">
+            <div class="row gap-12" style="align-items:flex-start">
+              <span class="stat__icon" style="position:static;background:var(--pink-100);color:#C22F4A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></span>
+              <div class="grow">
+                <div class="row between"><strong class="small">Bài “Đạo hàm cơ bản” đã được chấm</strong><span class="small muted strong">09:12</span></div>
+                <p class="small" style="font-weight:600;color:var(--ink-2);margin-top:3px">TS. Nguyễn Minh Anh chấm 8.5/10 và để lại nhận xét. <a class="strong" href="student-dashboard.html" style="color:#C22F4A">Xem chi tiết</a></p>
+              </div>
+              <span class="chip chip--pink" style="flex:none">Mới</span>
+            </div>
+          </div>
+
+          <div class="card" style="padding:14px 16px;border-color:var(--pink-200);background:#FFF8FB">
+            <div class="row gap-12" style="align-items:flex-start">
+              <span class="stat__icon" style="position:static;background:var(--lav-100);color:#6B4BB8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l1.9-4.9a8.4 8.4 0 0 1-.9-4A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg></span>
+              <div class="grow">
+                <div class="row between"><strong class="small">Giảng viên vừa trả lời tin nhắn</strong><span class="small muted strong">09:18</span></div>
+                <p class="small" style="font-weight:600;color:var(--ink-2);margin-top:3px">“Em mở bài giảng và kéo thanh x₀ trên đồ thị nhé…” <a class="strong" href="chat.html" style="color:#C22F4A">Trả lời</a></p>
+              </div>
+              <span class="chip chip--pink" style="flex:none">Mới</span>
+            </div>
+          </div>
+
+          <div class="card" style="padding:14px 16px;border-color:var(--pink-200);background:#FFF8FB">
+            <div class="row gap-12" style="align-items:flex-start">
+              <span class="stat__icon" style="position:static;background:var(--butter-100);color:var(--warn)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <div class="grow">
+                <div class="row between"><strong class="small">Nhắc hạn nộp: Tích phân từng phần</strong><span class="small muted strong">Hôm qua</span></div>
+                <p class="small" style="font-weight:600;color:var(--ink-2);margin-top:3px">Hạn nộp 05/12/2026 · 23:59. Còn 3 ngày. <a class="strong" href="practice.html" style="color:#C22F4A">Làm bài</a></p>
+              </div>
+              <span class="chip chip--pink" style="flex:none">Mới</span>
+            </div>
+          </div>
+
+          <div class="card" style="padding:14px 16px">
+            <div class="row gap-12" style="align-items:flex-start">
+              <span class="stat__icon" style="position:static;background:var(--blue-100);color:var(--info)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+              <div class="grow">
+                <div class="row between"><strong class="small">Bài giảng mới: Tích phân xác định</strong><span class="small muted strong">26/11</span></div>
+                <p class="small" style="font-weight:600;color:var(--ink-2);margin-top:3px">Chương 3 vừa được mở. <a class="strong" href="lesson.html" style="color:#C22F4A">Học ngay</a></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:14px 16px">
+            <div class="row gap-12" style="align-items:flex-start">
+              <span class="stat__icon" style="position:static;background:var(--mint-100);color:#178A5B"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <div class="grow">
+                <div class="row between"><strong class="small">Hoàn thành 10 flashcard</strong><span class="small muted strong">25/11</span></div>
+                <p class="small" style="font-weight:600;color:var(--ink-2);margin-top:3px">Bạn đã thuộc 4/10 thẻ công thức. <a class="strong" href="flashcards.html" style="color:#C22F4A">Ôn tiếp</a></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:14px 16px">
+            <div class="row gap-12" style="align-items:flex-start">
+              <span class="stat__icon" style="position:static;background:var(--pink-100);color:#C22F4A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></span>
+              <div class="grow">
+                <div class="row between"><strong class="small">Cập nhật hệ thống</strong><span class="small muted strong">20/11</span></div>
+                <p class="small" style="font-weight:600;color:var(--ink-2);margin-top:3px">Bảo trì định kỳ 02:00–02:30 ngày 06/12. Không ảnh hưởng dữ liệu.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="notifEmpty" class="card hide" style="text-align:center;padding:40px 20px">
+          <span class="sticker" style="position:static;width:64px;margin:0 auto" data-doodle="cloud"></span>
+          <h3 class="mt-12">Bạn đã đọc hết thông báo</h3>
+          <p class="small muted" style="font-weight:600;max-width:360px;margin:6px auto 12px">Thông báo mới về bài chấm, hạn nộp và tin nhắn sẽ xuất hiện ở đây.</p>
+          <a class="btn btn--ghost btn--sm" href="student-dashboard.html">Về bảng điểm</a>
+        </div>
+
+        <div id="notifSkeleton" class="card hide">
+          <div class="sk-row" style="margin-bottom:10px"><span class="sk sk-av"></span><div class="sk-lines"><div class="sk" style="height:10px;width:60%"></div><div class="sk" style="height:8px;width:80%"></div></div></div>
+          <div class="sk-row" style="margin-bottom:10px"><span class="sk sk-av"></span><div class="sk-lines"><div class="sk" style="height:10px;width:52%"></div><div class="sk" style="height:8px;width:70%"></div></div></div>
+          <div class="sk-row"><span class="sk sk-av"></span><div class="sk-lines"><div class="sk" style="height:10px;width:64%"></div><div class="sk" style="height:8px;width:76%"></div></div></div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <div class="card-head"><h3>Tuỳ chọn nhận tin</h3><span class="chip chip--plain">Cá nhân</span></div>
+          <div class="row between" style="padding:8px 0;border-bottom:1.5px dashed var(--line)"><span class="small strong">Bài chấm &amp; nhận xét</span><span class="switch on" role="switch" aria-checked="true" tabindex="0"></span></div>
+          <div class="row between" style="padding:8px 0;border-bottom:1.5px dashed var(--line)"><span class="small strong">Tin nhắn giảng viên</span><span class="switch on" role="switch" aria-checked="true" tabindex="0"></span></div>
+          <div class="row between" style="padding:8px 0;border-bottom:1.5px dashed var(--line)"><span class="small strong">Nhắc hạn nộp</span><span class="switch on" role="switch" aria-checked="true" tabindex="0"></span></div>
+          <div class="row between" style="padding:8px 0"><span class="small strong">Bản tin hệ thống</span><span class="switch" role="switch" aria-checked="false" tabindex="0"></span></div>
+        </div>
+
+        <div class="card card--sky mt-16">
+          <div class="card-head"><h3 class="h-3">Minh hoạ trạng thái</h3><span class="chip chip--plain" style="background:#fff">Demo</span></div>
+          <p class="small strong" style="color:var(--ink-2)">Xem các trạng thái của màn hình này:</p>
+          <div class="stack gap-8 mt-8">
+            <a class="btn btn--ghost btn--sm" style="background:#fff" href="notifications.html?state=loading">Loading · skeleton</a>
+            <a class="btn btn--ghost btn--sm" style="background:#fff" href="notifications.html?state=empty">Empty · đã đọc hết</a>
+            <a class="btn btn--ghost btn--sm" style="background:#fff" href="notifications.html?state=error">Error · mất kết nối</a>
+            <a class="btn btn--ghost btn--sm" style="background:#fff" href="notifications.html">Về trạng thái bình thường</a>
+          </div>
+        </div>
+
+        <div class="note mt-16">Thông báo tự động xoá sau 30 ngày. Bạn có thể tắt từng loại ở trên.</div>
+      </aside>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var st = new URLSearchParams(location.search).get('state');
+  if(!st) return;
+  var list = document.getElementById('notifList');
+  if(st==='empty'){ list.classList.add('hide'); document.getElementById('notifEmpty').classList.remove('hide'); }
+  if(st==='error'){ document.getElementById('notifError').classList.remove('hide'); }
+  if(st==='loading'){ list.classList.add('hide'); document.getElementById('notifSkeleton').classList.remove('hide');
+    setTimeout(function(){ document.getElementById('notifSkeleton').classList.add('hide'); list.classList.remove('hide'); }, 1800); }
+})();
+</script>
+</body>
+</html>

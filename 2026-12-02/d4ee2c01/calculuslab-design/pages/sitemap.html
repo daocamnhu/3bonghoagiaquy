@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sitemap · CalculusLab Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nunito:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/cl.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<script src="../assets/js/cl.js" defer></script>
+</head>
+<body class="docsbody" data-role="docs" data-page="sitemap" data-base="../">
+<div id="topbar"></div>
+<div class="docwrap">
+
+  <section class="doc-hero">
+    <span class="pill pill--sm" style="background:#fff">DOC 01 · Kiến trúc thông tin</span>
+    <h1>Sitemap</h1>
+    <p>Cây thông tin của CalculusLab theo 4 vai trò. Khách xem nội dung công khai; sau khi đăng nhập, mỗi vai trò có khu vực riêng. Trò chuyện và thông báo là màn hình dùng chung.</p>
+    <div class="doc-badges">
+      <span class="pill pill--sm">4 khu vực vai trò</span>
+      <span class="pill pill--sm">16 màn hình</span>
+      <span class="pill pill--sm">2 màn hình dùng chung</span>
+    </div>
+    <span class="sticker" data-doodle="cloud" style="width:90px;right:40px;top:28px"></span>
+  </section>
+
+  <div class="docsgrid">
+    <aside class="doctoc">
+      <h4>Trên trang này</h4>
+      <a href="#s1">Cây thông tin</a>
+      <a href="#s2">Điều hướng theo vai trò</a>
+      <a href="#s3">Quy ước URL</a>
+      <a href="#s4">Ghi chú IA</a>
+      <div class="sep"></div>
+      <a href="../screens/home.html">← Trang chủ prototype</a>
+      <a href="user-flow.html">User Flow →</a>
+    </aside>
+
+    <div class="docs-main">
+      <section class="docsec" id="s1">
+        <h2><span class="numchip">01</span> Cây thông tin</h2>
+        <p class="sub">Cấp 1 là vai trò / khu vực; cấp 2 là màn hình; các mục nối tiếp là hành động chính.</p>
+        <div class="sitemap">
+          <div class="sm-col">
+            <h4><span class="avatar avatar--pink" style="width:28px;height:28px;font-size:.62rem">∫</span> Công khai</h4>
+            <a class="node node--root" href="../screens/home.html">Trang chủ <small>S01</small></a>
+            <div class="node node--sub">Giới thiệu &amp; hero</div>
+            <div class="node node--sub">Điểm nhấn sáng tạo</div>
+            <div class="node node--sub">Bài giảng mới nhất</div>
+            <div class="node node--sub">CTA đăng ký</div>
+            <a class="node" href="../screens/courses.html">Khóa học <small>S02</small></a>
+            <div class="node node--sub">Giải tích 1 · Giải tích 2 · Lưu trữ</div>
+            <a class="node" href="../screens/gallery.html">Gallery đồ thị <small>S03</small></a>
+            <div class="node node--sub">Lọc đa thức / lượng giác / mũ</div>
+            <a class="node" href="../screens/auth.html">Đăng nhập / Đăng ký <small>S04</small></a>
+          </div>
+
+          <div class="sm-col">
+            <h4><span class="avatar avatar--pink" style="width:28px;height:28px;font-size:.62rem">SV</span> Sinh viên</h4>
+            <a class="node node--root" href="../screens/student-dashboard.html">Bảng điểm &amp; tiến độ <small>S05</small></a>
+            <div class="node node--sub">Biểu đồ điểm · lịch sử nộp</div>
+            <a class="node" href="../screens/lesson.html">Bài giảng <small>S06</small></a>
+            <div class="node node--sub">Đồ thị tương tác · ghi chú</div>
+            <a class="node" href="../screens/practice.html">Luyện tập <small>S07</small></a>
+            <div class="node node--sub">Trắc nghiệm · lời giải từng bước</div>
+            <a class="node" href="../screens/flashcards.html">Flashcard <small>S08</small></a>
+            <div class="node node--sub">Lật thẻ · đánh dấu đã thuộc</div>
+            <a class="node" href="../screens/chat.html">Trò chuyện <small>S15</small></a>
+          </div>
+
+          <div class="sm-col">
+            <h4><span class="avatar avatar--lav" style="width:28px;height:28px;font-size:.62rem">GV</span> Giảng viên</h4>
+            <a class="node node--root" href="../screens/teacher-dashboard.html">Thống kê lớp <small>S09</small></a>
+            <div class="node node--sub">Sĩ số · phân bố điểm · bảng SV</div>
+            <a class="node" href="../screens/grading.html">Chấm bài <small>S10</small></a>
+            <div class="node node--sub">Hàng đợi · rubric · nhận xét</div>
+            <a class="node" href="../screens/editor.html">Soạn bài giảng <small>S11</small></a>
+            <div class="node node--sub">Nội dung · công thức · xuất bản</div>
+            <a class="node" href="../screens/chat.html">Trò chuyện <small>S15</small></a>
+          </div>
+
+          <div class="sm-col">
+            <h4><span class="avatar avatar--blue" style="width:28px;height:28px;font-size:.62rem">AD</span> Quản trị</h4>
+            <a class="node node--root" href="../screens/admin-dashboard.html">Bảng điều khiển <small>S12</small></a>
+            <div class="node node--sub">Tài khoản · lượt truy cập · hệ thống</div>
+            <a class="node" href="../screens/admin-users.html">Quản lý tài khoản <small>S13</small></a>
+            <div class="node node--sub">Tìm · lọc · khóa · phân quyền</div>
+            <a class="node" href="../screens/admin-courses.html">Khóa học &amp; chương <small>S14</small></a>
+            <div class="node node--sub">Cấu trúc · xuất bản · lưu trữ</div>
+          </div>
+        </div>
+
+        <div class="sm-global">
+          <h4>Màn hình dùng chung</h4>
+          <div class="nodes">
+            <a href="../screens/chat.html"><span>S15 · Trò chuyện (SV ↔ GV)</span></a>
+            <a href="../screens/notifications.html"><span>S16 · Thông báo &amp; trạng thái</span></a>
+            <a href="states.html"><span>Loading · Empty · Error</span></a>
+            <a href="../screens/auth.html"><span>Đăng xuất / đổi vai trò</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="docsec" id="s2">
+        <h2><span class="numchip">02</span> Điều hướng theo vai trò</h2>
+        <p class="sub">Thanh điều hướng đổi theo vai trò; mỗi khu vực tối đa 3 mục để giữ sự đơn giản.</p>
+        <div class="scroll-x">
+          <table class="invtable">
+            <thead><tr><th>Vai trò</th><th>Điều hướng chính</th><th>Lối vào</th><th>Lối ra</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Khách</strong></td><td>Trang chủ · Khóa học · Gallery</td><td>Trang chủ công khai</td><td>Đăng nhập / Đăng ký</td></tr>
+              <tr><td><strong>Sinh viên</strong></td><td>Bài giảng · Luyện tập · Flashcard · Bảng điểm · Trò chuyện</td><td>Đăng nhập demo (BL)</td><td>Về trang công khai</td></tr>
+              <tr><td><strong>Giảng viên</strong></td><td>Thống kê lớp · Chấm bài · Soạn bài · Trò chuyện</td><td>Đăng nhập demo (MA)</td><td>Về trang công khai</td></tr>
+              <tr><td><strong>Quản trị</strong></td><td>Bảng điều khiển · Tài khoản · Khóa học</td><td>Đăng nhập demo (QH)</td><td>Về trang công khai</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="docsec" id="s3">
+        <h2><span class="numchip">03</span> Quy ước URL</h2>
+        <div class="tokens">
+          <div class="token"><b>/home</b><span>Trang chủ công khai</span></div>
+          <div class="token"><b>/courses</b><span>Danh sách khóa học</span></div>
+          <div class="token"><b>/gallery</b><span>Thư viện đồ thị</span></div>
+          <div class="token"><b>/auth</b><span>Đăng nhập / đăng ký</span></div>
+          <div class="token"><b>/student</b><span>Bảng điểm &amp; tiến độ</span></div>
+          <div class="token"><b>/lesson/:id</b><span>Bài giảng tương tác</span></div>
+          <div class="token"><b>/practice</b><span>Luyện tập từng bước</span></div>
+          <div class="token"><b>/flashcards</b><span>Ôn công thức</span></div>
+          <div class="token"><b>/teacher</b><span>Thống kê lớp</span></div>
+          <div class="token"><b>/grading</b><span>Chấm bài</span></div>
+          <div class="token"><b>/editor</b><span>Soạn bài giảng</span></div>
+          <div class="token"><b>/admin</b><span>Bảng điều khiển</span></div>
+          <div class="token"><b>/admin/users</b><span>Tài khoản</span></div>
+          <div class="token"><b>/admin/courses</b><span>Khóa học &amp; chương</span></div>
+          <div class="token"><b>/chat</b><span>Trò chuyện dùng chung</span></div>
+          <div class="token"><b>/notifications</b><span>Thông báo &amp; trạng thái</span></div>
+        </div>
+        <p style="margin-top:12px">Trong bản prototype tĩnh, mỗi URL tương ứng một tệp trong <span class="kbd">screens/</span>; tham số động được giả lập bằng nội dung mẫu.</p>
+      </section>
+
+      <section class="docsec" id="s4">
+        <h2><span class="numchip">04</span> Ghi chú IA</h2>
+        <ul class="doclist">
+          <li>Trang chủ là điểm vào duy nhất cho khách; mọi CTA đều dẫn tới đăng nhập/đăng ký.</li>
+          <li>Sinh viên đi theo vòng học: bài giảng → luyện tập → flashcard → xem tiến độ.</li>
+          <li>Giảng viên đi theo vòng dạy: thống kê → chấm bài → soạn bài → trao đổi.</li>
+          <li>Quản trị tách biệt hoàn toàn khỏi nội dung học; chỉ quản lý người dùng và cấu trúc.</li>
+          <li>Trò chuyện không nằm trong menu của quản trị — chỉ hai phía dạy và học.</li>
+        </ul>
+      </section>
+
+      <div class="row between wrapflex gap-10">
+        <a class="cardlink" href="../screens/home.html">← Trang chủ prototype</a>
+        <a class="cardlink" href="user-flow.html">Tiếp: User Flow →</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

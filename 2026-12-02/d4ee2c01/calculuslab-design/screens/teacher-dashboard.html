@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thống kê lớp học · CalculusLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nunito:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/cl.css">
+<script src="../assets/js/cl.js" defer></script>
+</head>
+<body data-role="teacher" data-page="teacher-dashboard" data-base="../">
+<div id="topbar"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main>
+    <div class="pagehead">
+      <div>
+        <span class="pill pill--sm">Giảng dạy · Học kỳ 1 2026–2027</span>
+        <h1 class="mt-8">Thống kê lớp học</h1>
+        <p class="lead mt-8" style="max-width:640px">Lớp CSE122.01 · Giải tích 1 — theo dõi tiến độ, điểm số và mức độ tương tác của sinh viên.</p>
+      </div>
+      <div class="pagehead-actions">
+        <a class="btn btn--ghost btn--sm" href="editor.html">+ Soạn bài giảng</a>
+        <a class="btn btn--hot btn--sm" href="grading.html">Chấm bài (4)</a>
+      </div>
+    </div>
+
+    <div class="statgrid">
+      <div class="stat">
+        <span class="stat__icon" style="color:#C22F4A;background:var(--pink-100)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-3.6 2.9-5.6 6.5-5.6s6.5 2 6.5 5.6"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18.5 20c0-2.4-1-4-2.8-4.8"/></svg></span>
+        <div class="k">Sĩ số lớp</div>
+        <div class="v">6 <small>sinh viên</small></div>
+        <div class="foot">2 lớp · 11 sinh viên</div>
+      </div>
+      <div class="stat stat--blue">
+        <span class="stat__icon" style="color:var(--info);background:var(--blue-100)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
+        <div class="k">Điểm trung bình</div>
+        <div class="v">7.3 <small>/10</small></div>
+        <div class="foot">+0.4 so với giữa kỳ</div>
+      </div>
+      <div class="stat stat--lav">
+        <span class="stat__icon" style="color:#6B4BB8;background:var(--lav-100)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div class="k">Tỉ lệ đạt</div>
+        <div class="v">83%</div>
+        <div class="foot">5/6 sinh viên ≥ 5.0</div>
+      </div>
+      <div class="stat stat--butter">
+        <span class="stat__icon" style="color:var(--warn);background:var(--butter-100)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></span>
+        <div class="k">Bài chờ chấm</div>
+        <div class="v">4</div>
+        <div class="foot">Hạn chấm: 05/12</div>
+      </div>
+    </div>
+
+    <div class="split23 mt-16">
+      <div class="chartbox">
+        <div class="chartbox__head">
+          <h3>Phân bố điểm lớp CSE122.01</h3>
+          <div class="legend"><span><i></i> Số sinh viên</span><span class="muted">thang 10</span></div>
+        </div>
+        <div class="hbar" style="height:214px">
+          <div class="col"><span class="val">0</span><div class="bar lav" style="height:4%"></div><span class="lbl">0–4</span></div>
+          <div class="col"><span class="val">1</span><div class="bar" style="height:30%"></div><span class="lbl">4–5</span></div>
+          <div class="col"><span class="val">1</span><div class="bar" style="height:30%"></div><span class="lbl">5–6.5</span></div>
+          <div class="col"><span class="val">3</span><div class="bar blue" style="height:82%"></div><span class="lbl">6.5–8</span></div>
+          <div class="col"><span class="val">1</span><div class="bar" style="height:30%"></div><span class="lbl">8–10</span></div>
+        </div>
+      </div>
+
+      <div class="chartbox">
+        <div class="chartbox__head"><h3>Lượt học theo tuần</h3><span class="chip chip--plain" style="margin-left:auto">4 tuần</span></div>
+        <svg viewBox="0 0 360 214" class="chart" role="img" aria-label="Biểu đồ lượt học theo tuần">
+          <defs><linearGradient id="wk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#79C9FA" stop-opacity=".45"/><stop offset="1" stop-color="#79C9FA" stop-opacity="0"/></linearGradient></defs>
+          <line class="gridline" x1="30" y1="40" x2="344" y2="40"/><line class="gridline" x1="30" y1="85" x2="344" y2="85"/>
+          <line class="gridline" x1="30" y1="130" x2="344" y2="130"/><line class="gridline" x1="30" y1="175" x2="344" y2="175"/>
+          <path d="M55 150 L133 118 L211 128 L289 74 L289 175 L55 175 Z" fill="url(#wk)"/>
+          <path d="M55 150 L133 118 L211 128 L289 74" fill="none" stroke="#4AA8E8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#fff" stroke="#4AA8E8" stroke-width="3"><circle cx="55" cy="150" r="5"/><circle cx="133" cy="118" r="5"/><circle cx="211" cy="128" r="5"/><circle cx="289" cy="74" r="5"/></g>
+          <text class="axislabel" x="42" y="196">Tuần 1</text><text class="axislabel" x="120" y="196">Tuần 2</text>
+          <text class="axislabel" x="198" y="196">Tuần 3</text><text class="axislabel" x="276" y="196">Tuần 4</text>
+          <text class="axislabel" x="298" y="66" fill="#1D6FA5">312</text><text class="axislabel" x="42" y="140" fill="#1D6FA5">180</text>
+        </svg>
+        <div class="row between small strong muted" style="margin-top:4px"><span>Tổng lượt học: 958</span><span class="chip chip--ok">+18%</span></div>
+      </div>
+    </div>
+
+    <div class="tablecard mt-16">
+      <div class="tablecard__head">
+        <h3>Sinh viên trong lớp</h3>
+        <div class="row gap-8"><span class="chip chip--warn">2 cần hỗ trợ</span><span class="chip chip--plain">6 sinh viên</span></div>
+      </div>
+      <div class="scroll-x">
+        <table>
+          <thead><tr><th>Sinh viên</th><th>Mã số</th><th>Tiến độ</th><th>Điểm TB</th><th>Bài nộp</th><th>Trạng thái</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="row gap-8"><span class="avatar avatar--pink" style="width:30px;height:30px;font-size:.66rem">BL</span><strong>Trần Bảo Long</strong></div></td>
+              <td class="muted">2551100001</td>
+              <td style="min-width:110px"><div class="meter"><i style="width:68%"></i></div><span class="small muted strong">68%</span></td>
+              <td class="num">7.6</td><td>5/6</td>
+              <td><span class="chip chip--ok">Đúng tiến độ</span></td>
+              <td><div class="row gap-6"><a class="btn btn--ghost btn--sm" href="chat.html">Nhắn</a><a class="btn btn--ghost btn--sm" href="grading.html">Chấm</a></div></td>
+            </tr>
+            <tr>
+              <td><div class="row gap-8"><span class="avatar avatar--butter" style="width:30px;height:30px;font-size:.66rem">GH</span><strong>Võ Gia Hân</strong></div></td>
+              <td class="muted">2551100014</td>
+              <td style="min-width:110px"><div class="meter"><i style="width:82%"></i></div><span class="small muted strong">82%</span></td>
+              <td class="num">8.2</td><td>6/6</td>
+              <td><span class="chip chip--ok">Xuất sắc</span></td>
+              <td><div class="row gap-6"><a class="btn btn--ghost btn--sm" href="chat.html">Nhắn</a></div></td>
+            </tr>
+            <tr>
+              <td><div class="row gap-8"><span class="avatar avatar--lav" style="width:30px;height:30px;font-size:.66rem">TM</span><strong>Ngô Thị Mai</strong></div></td>
+              <td class="muted">2551100022</td>
+              <td style="min-width:110px"><div class="meter"><i style="width:41%;background:var(--butter)"></i></div><span class="small muted strong">41%</span></td>
+              <td class="num" style="color:#B4541C">5.4</td><td>3/6</td>
+              <td><span class="chip chip--warn">Cần hỗ trợ</span></td>
+              <td><div class="row gap-6"><a class="btn btn--ghost btn--sm" href="chat.html">Nhắc nhở</a></div></td>
+            </tr>
+            <tr>
+              <td><div class="row gap-8"><span class="avatar avatar--blue" style="width:30px;height:30px;font-size:.66rem">TH</span><strong>Lê Thu Hà</strong></div></td>
+              <td class="muted">2551100031</td>
+              <td style="min-width:110px"><div class="meter"><i style="width:54%;background:var(--butter)"></i></div><span class="small muted strong">54%</span></td>
+              <td class="num">6.8</td><td>4/6</td>
+              <td><span class="chip chip--warn">Cần hỗ trợ</span></td>
+              <td><div class="row gap-6"><a class="btn btn--ghost btn--sm" href="chat.html">Nhắc nhở</a></div></td>
+            </tr>
+            <tr>
+              <td><div class="row gap-8"><span class="avatar avatar--mint" style="width:30px;height:30px;font-size:.66rem">AT</span><strong>Hoàng Anh Tuấn</strong></div></td>
+              <td class="muted">2551100045</td>
+              <td style="min-width:110px"><div class="meter"><i style="width:70%"></i></div><span class="small muted strong">70%</span></td>
+              <td class="num">7.5</td><td>5/6</td>
+              <td><span class="chip chip--ok">Đúng tiến độ</span></td>
+              <td><div class="row gap-6"><a class="btn btn--ghost btn--sm" href="chat.html">Nhắn</a></div></td>
+            </tr>
+            <tr>
+              <td><div class="row gap-8"><span class="avatar avatar--lav" style="width:30px;height:30px;font-size:.66rem">NN</span><strong>Đặng Nhật Nam</strong></div></td>
+              <td class="muted">2551100058</td>
+              <td style="min-width:110px"><div class="meter"><i style="width:91%"></i></div><span class="small muted strong">91%</span></td>
+              <td class="num">8.8</td><td>6/6</td>
+              <td><span class="chip chip--ok">Xuất sắc</span></td>
+              <td><div class="row gap-6"><a class="btn btn--ghost btn--sm" href="chat.html">Nhắn</a></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="row between" style="padding:12px 18px;border-top:2px solid var(--line)"><span class="small muted strong">Hiển thị 6/6 sinh viên</span><a class="cardlink" href="chat.html">Mở trò chuyện lớp <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></i></a></div>
+    </div>
+
+    <div class="split3 mt-16">
+      <div class="card">
+        <div class="card-head"><h3>Chủ đề cần chú ý</h3><span class="chip chip--warn">Lớp yếu</span></div>
+        <div class="stack gap-10">
+          <div><div class="row between small strong"><span>Tích phân từng phần</span><span class="muted">42% đúng</span></div><div class="meter" style="margin-top:5px"><i style="width:42%;background:var(--butter)"></i></div></div>
+          <div><div class="row between small strong"><span>Quy tắc hàm hợp</span><span class="muted">55% đúng</span></div><div class="meter" style="margin-top:5px"><i style="width:55%;background:var(--butter)"></i></div></div>
+          <div><div class="row between small strong"><span>Chuỗi số</span><span class="muted">60% đúng</span></div><div class="meter" style="margin-top:5px"><i style="width:60%"></i></div></div>
+        </div>
+        <a class="cardlink" href="editor.html" style="margin-top:12px">Soạn bài ôn tập <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></i></a>
+      </div>
+
+      <div class="card card--pink">
+        <div class="row between"><h3 class="h-3">Bài chờ chấm</h3><span class="chip chip--plain" style="background:#fff">4</span></div>
+        <div class="stack gap-10 mt-16">
+          <div class="card" style="padding:12px 14px;box-shadow:none">
+            <div class="row between"><strong class="small">Tích phân xác định</strong><span class="small muted strong">3 bài</span></div>
+            <div class="row between mt-8"><span class="small muted strong">Trần Bảo Long · 28/11</span><a class="btn btn--pink btn--sm" href="grading.html">Chấm</a></div>
+          </div>
+          <div class="card" style="padding:12px 14px;box-shadow:none">
+            <div class="row between"><strong class="small">Ứng dụng đạo hàm</strong><span class="small muted strong">1 bài</span></div>
+            <div class="row between mt-8"><span class="small muted strong">Ngô Thị Mai · 27/11</span><a class="btn btn--pink btn--sm" href="grading.html">Chấm</a></div>
+          </div>
+        </div>
+        <a class="cardlink" href="grading.html" style="margin-top:10px;color:#fff">Xem toàn bộ hàng đợi <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></i></a>
+      </div>
+
+      <div class="card card--lav">
+        <div class="card-head"><h3>Hoạt động gần đây</h3><span class="chip chip--plain" style="background:#fff">Hôm nay</span></div>
+        <div class="stack gap-12">
+          <div class="row gap-10"><span class="avatar avatar--pink" style="width:30px;height:30px;font-size:.62rem">BL</span><div class="grow"><strong class="small">Long đã xem bài giảng Giới hạn</strong><div class="small muted strong">09:18</div></div></div>
+          <div class="row gap-10"><span class="avatar avatar--butter" style="width:30px;height:30px;font-size:.62rem">GH</span><div class="grow"><strong class="small">Hân hoàn thành 10 flashcard</strong><div class="small muted strong">08:52</div></div></div>
+          <div class="row gap-10"><span class="avatar avatar--lav" style="width:30px;height:30px;font-size:.62rem">TM</span><div class="grow"><strong class="small">Mai gửi câu hỏi trong trò chuyện</strong><div class="small muted strong">08:40</div></div></div>
+          <div class="row gap-10"><span class="avatar avatar--blue" style="width:30px;height:30px;font-size:.62rem">TH</span><div class="grow"><strong class="small">Hà nộp lại bài Ứng dụng đạo hàm</strong><div class="small muted strong">Hôm qua</div></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

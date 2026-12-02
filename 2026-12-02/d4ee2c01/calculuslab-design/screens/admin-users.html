@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản lý tài khoản · CalculusLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nunito:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/cl.css">
+<script src="../assets/js/cl.js" defer></script>
+</head>
+<body data-role="admin" data-page="admin-users" data-base="../">
+<div id="topbar"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main>
+    <div class="pagehead">
+      <div>
+        <span class="pill pill--sm">Quản trị · Người dùng</span>
+        <h1 class="mt-8">Quản lý tài khoản</h1>
+        <p class="lead mt-8" style="max-width:640px">Quản lý 42 tài khoản của 4 vai trò. Khóa/mở khóa, cấp lại mật khẩu và phân quyền truy cập.</p>
+      </div>
+      <div class="pagehead-actions">
+        <button class="btn btn--ghost btn--sm" type="button">Nhập từ CSV</button>
+        <button class="btn btn--hot btn--sm" type="button">+ Thêm tài khoản</button>
+      </div>
+    </div>
+
+    <div class="filterrow">
+      <div class="input-icon" style="flex:1;min-width:220px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="input" placeholder="Tìm theo tên, email hoặc mã số…" aria-label="Tìm tài khoản">
+      </div>
+      <select class="select" style="width:170px" aria-label="Lọc theo vai trò">
+        <option>Tất cả vai trò</option><option>Sinh viên</option><option>Giảng viên</option><option>Quản trị</option>
+      </select>
+      <select class="select" style="width:170px" aria-label="Lọc theo trạng thái">
+        <option>Tất cả trạng thái</option><option>Đang hoạt động</option><option>Bị khóa</option>
+      </select>
+      <button class="btn btn--ghost btn--sm" type="button">Lọc</button>
+    </div>
+
+    <div class="row gap-8 wrapflex" style="margin:14px 0">
+      <span class="pill pill--sm pill--plain">Tất cả 42</span>
+      <span class="pill pill--sm" style="background:var(--pink-200)">Sinh viên 36</span>
+      <span class="pill pill--sm pill--blue">Giảng viên 5</span>
+      <span class="pill pill--sm pill--lav">Quản trị 1</span>
+      <span class="pill pill--sm pill--butter">Bị khóa 2</span>
+      <span class="small muted strong" style="margin-left:auto">Chọn 0 tài khoản</span>
+    </div>
+
+    <div class="tablecard">
+      <div class="tablecard__head">
+        <div class="row gap-10"><input type="checkbox" aria-label="Chọn tất cả" style="width:17px;height:17px;accent-color:var(--pink)"><h3>Danh sách tài khoản</h3></div>
+        <div class="row gap-8"><button class="btn btn--ghost btn--sm" type="button" disabled style="opacity:.5">Khóa hàng loạt</button><span class="chip chip--plain">42 tài khoản</span></div>
+      </div>
+      <div class="scroll-x">
+        <table>
+          <thead><tr><th style="width:34px"></th><th>Người dùng</th><th>Email</th><th>Vai trò</th><th>Mã số</th><th>Trạng thái</th><th>Đăng nhập cuối</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><input type="checkbox" aria-label="Chọn Trần Bảo Long" style="accent-color:var(--pink)"></td>
+              <td><div class="row gap-8"><span class="avatar avatar--pink" style="width:30px;height:30px;font-size:.62rem">BL</span><div><strong>Trần Bảo Long</strong><div class="small muted strong">CSE122.01</div></div></div></td>
+              <td class="muted">long.tb@student.edu.vn</td>
+              <td><span class="chip chip--pink">Sinh viên</span></td>
+              <td class="muted">2551100001</td>
+              <td><span class="chip chip--ok">Hoạt động</span></td>
+              <td class="muted">Hôm nay 09:18</td>
+              <td><div class="row gap-6"><button class="btn btn--ghost btn--sm" type="button">Sửa</button><button class="btn btn--ghost btn--sm" type="button">Khóa</button></div></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Chọn TS. Nguyễn Minh Anh" style="accent-color:var(--pink)"></td>
+              <td><div class="row gap-8"><span class="avatar avatar--lav" style="width:30px;height:30px;font-size:.62rem">MA</span><div><strong>TS. Nguyễn Minh Anh</strong><div class="small muted strong">Giảng viên bộ môn</div></div></div></td>
+              <td class="muted">anhnm@university.edu.vn</td>
+              <td><span class="chip chip--blue">Giảng viên</span></td>
+              <td class="muted">GV0042</td>
+              <td><span class="chip chip--ok">Hoạt động</span></td>
+              <td class="muted">Hôm nay 09:42</td>
+              <td><div class="row gap-6"><button class="btn btn--ghost btn--sm" type="button">Sửa</button><button class="btn btn--ghost btn--sm" type="button">Khóa</button></div></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Chọn Phạm Quốc Hưng" style="accent-color:var(--pink)"></td>
+              <td><div class="row gap-8"><span class="avatar avatar--blue" style="width:30px;height:30px;font-size:.62rem">QH</span><div><strong>Phạm Quốc Hưng</strong><div class="small muted strong">Quản trị hệ thống</div></div></div></td>
+              <td class="muted">hungpq@university.edu.vn</td>
+              <td><span class="chip chip--info">Quản trị</span></td>
+              <td class="muted">ADMIN01</td>
+              <td><span class="chip chip--ok">Hoạt động</span></td>
+              <td class="muted">Hôm nay 08:55</td>
+              <td><div class="row gap-6"><button class="btn btn--ghost btn--sm" type="button">Sửa</button></div></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Chọn Võ Gia Hân" style="accent-color:var(--pink)"></td>
+              <td><div class="row gap-8"><span class="avatar avatar--butter" style="width:30px;height:30px;font-size:.62rem">GH</span><div><strong>Võ Gia Hân</strong><div class="small muted strong">CSE122.01</div></div></div></td>
+              <td class="muted">han.vg@student.edu.vn</td>
+              <td><span class="chip chip--pink">Sinh viên</span></td>
+              <td class="muted">2551100014</td>
+              <td><span class="chip chip--ok">Hoạt động</span></td>
+              <td class="muted">Hôm nay 08:52</td>
+              <td><div class="row gap-6"><button class="btn btn--ghost btn--sm" type="button">Sửa</button><button class="btn btn--ghost btn--sm" type="button">Khóa</button></div></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Chọn Ngô Thị Mai" style="accent-color:var(--pink)"></td>
+              <td><div class="row gap-8"><span class="avatar avatar--lav" style="width:30px;height:30px;font-size:.62rem">TM</span><div><strong>Ngô Thị Mai</strong><div class="small muted strong">CSE122.02</div></div></div></td>
+              <td class="muted">mai.nt@student.edu.vn</td>
+              <td><span class="chip chip--pink">Sinh viên</span></td>
+              <td class="muted">2551100022</td>
+              <td><span class="chip chip--ok">Hoạt động</span></td>
+              <td class="muted">Hôm nay 08:31</td>
+              <td><div class="row gap-6"><button class="btn btn--ghost btn--sm" type="button">Sửa</button><button class="btn btn--ghost btn--sm" type="button">Khóa</button></div></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Chọn Lê Thu Hà" style="accent-color:var(--pink)"></td>
+              <td><div class="row gap-8"><span class="avatar avatar--blue" style="width:30px;height:30px;font-size:.62rem">TH</span><div><strong>Lê Thu Hà</strong><div class="small muted strong">CSE122.01</div></div></div></td>
+              <td class="muted">ha.lt@student.edu.vn</td>
+              <td><span class="chip chip--pink">Sinh viên</span></td>
+              <td class="muted">2551100031</td>
+              <td><span class="chip chip--ok">Hoạt động</span></td>
+              <td class="muted">Hôm qua 19:11</td>
+              <td><div class="row gap-6"><button class="btn btn--ghost btn--sm" type="button">Sửa</button><button class="btn btn--ghost btn--sm" type="button">Khóa</button></div></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Chọn Hoàng Anh Tuấn" style="accent-color:var(--pink)"></td>
+              <td><div class="row gap-8"><span class="avatar" style="width:30px;height:30px;font-size:.62rem;background:var(--mint-100)">AT</span><div><strong>Hoàng Anh Tuấn</strong><div class="small muted strong">CSE122.02</div></div></div></td>
+              <td class="muted">tuan.ha@student.edu.vn</td>
+              <td><span class="chip chip--pink">Sinh viên</span></td>
+              <td class="muted">2551100045</td>
+              <td><span class="chip chip--bad">Bị khóa</span></td>
+              <td class="muted">12/11/2026</td>
+              <td><div class="row gap-6"><button class="btn btn--ghost btn--sm" type="button">Sửa</button><button class="btn btn--ghost btn--sm" type="button">Mở khóa</button></div></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Chọn Đặng Nhật Nam" style="accent-color:var(--pink)"></td>
+              <td><div class="row gap-8"><span class="avatar avatar--lav" style="width:30px;height:30px;font-size:.62rem">NN</span><div><strong>Đặng Nhật Nam</strong><div class="small muted strong">CSE122.01</div></div></div></td>
+              <td class="muted">nam.dn@student.edu.vn</td>
+              <td><span class="chip chip--pink">Sinh viên</span></td>
+              <td class="muted">2551100058</td>
+              <td><span class="chip chip--bad">Bị khóa</span></td>
+              <td class="muted">05/11/2026</td>
+              <td><div class="row gap-6"><button class="btn btn--ghost btn--sm" type="button">Sửa</button><button class="btn btn--ghost btn--sm" type="button">Mở khóa</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="row between" style="padding:12px 18px;border-top:2px solid var(--line)">
+        <span class="small muted strong">Hiển thị 8/42 tài khoản</span>
+        <div class="row gap-6"><button class="btn btn--ghost btn--sm" type="button" disabled style="opacity:.5">← Trước</button><button class="btn btn--pink btn--sm" type="button">1</button><button class="btn btn--ghost btn--sm" type="button">2</button><button class="btn btn--ghost btn--sm" type="button">3</button><button class="btn btn--ghost btn--sm" type="button">Sau →</button></div>
+      </div>
+    </div>
+
+    <div class="split3 mt-16">
+      <div class="card card--sky">
+        <div class="card-head"><h3 class="h-3">Phân quyền</h3><span class="chip chip--plain" style="background:#fff">4 vai trò</span></div>
+        <div class="stack gap-8 small strong" style="color:var(--ink-2)">
+          <div class="row between"><span>Khách</span><span class="chip chip--plain" style="background:#fff">Xem công khai</span></div>
+          <div class="row between"><span>Sinh viên</span><span class="chip chip--plain" style="background:#fff">Học &amp; trò chuyện</span></div>
+          <div class="row between"><span>Giảng viên</span><span class="chip chip--plain" style="background:#fff">Soạn &amp; chấm bài</span></div>
+          <div class="row between"><span>Quản trị</span><span class="chip chip--plain" style="background:#fff">Toàn quyền</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3 class="h-3">Bảo mật</h3></div>
+        <div class="mini-stat"><span>Đăng nhập thất bại (24h)</span><b>3</b></div>
+        <div class="mini-stat"><span>Tài khoản chưa xác thực</span><b>1</b></div>
+        <div class="mini-stat" style="border:0"><span>Đổi mật khẩu gần nhất</span><b>Hôm qua</b></div>
+      </div>
+      <div class="card card--butter">
+        <div class="card-head"><h3 class="h-3">Hành động nhanh</h3></div>
+        <div class="stack gap-8">
+          <button class="btn btn--ghost btn--sm" type="button" style="background:#fff">Cấp lại mật khẩu</button>
+          <button class="btn btn--ghost btn--sm" type="button" style="background:#fff">Gửi email xác thực</button>
+          <button class="btn btn--ghost btn--sm" type="button" style="background:#fff">Xuất danh sách CSV</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive Design · CalculusLab Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nunito:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/cl.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<script src="../assets/js/cl.js" defer></script>
+</head>
+<body class="docsbody" data-role="docs" data-page="responsive" data-base="../">
+<div id="topbar"></div>
+<div class="docwrap">
+
+  <section class="doc-hero">
+    <span class="pill pill--sm" style="background:#fff">DOC 06 · Responsive Design</span>
+    <h1>Responsive Design</h1>
+    <p>Hệ thống co giãn theo ba điểm ngắt: 1180px (desktop nhỏ), 1020px (tablet ngang) và 760px (mobile). Mục tiêu là giữ nguyên thứ tự nội dung, chỉ sắp xếp lại cột.</p>
+    <div class="doc-badges">
+      <span class="pill pill--sm">3 breakpoint</span>
+      <span class="pill pill--sm">Mobile-first cho form</span>
+      <span class="pill pill--sm">Vùng chạm ≥ 44px</span>
+    </div>
+    <span class="sticker" data-doodle="rainbow" style="width:88px;right:40px;top:30px"></span>
+  </section>
+
+  <div class="docsgrid">
+    <aside class="doctoc">
+      <h4>Trên trang này</h4>
+      <a href="#r1">Điểm ngắt &amp; quy tắc</a>
+      <a href="#r2">Bản mobile</a>
+      <a href="#r3">Điều hướng thích ứng</a>
+      <a href="#r4">Kiểm tra</a>
+      <div class="sep"></div>
+      <a href="mockups.html">← Desktop Mockup</a>
+      <a href="ui-guidelines.html">UI Guidelines →</a>
+    </aside>
+
+    <div class="docs-main">
+      <section class="docsec" id="r1">
+        <h2><span class="numchip">01</span> Điểm ngắt &amp; quy tắc</h2>
+        <p class="sub">Ba mốc, mỗi mốc chỉ đổi những gì cần thiết.</p>
+        <div class="rulegrid">
+          <div class="rulecard">
+            <h4><span class="bpbadge">≤ 1180px</span></h4>
+            <p>Lưới 3 cột thu về 2; sidebar app 224px; thẻ thống kê giữ 4 cột nhưng giảm padding; bảng bắt đầu cuộn ngang.</p>
+          </div>
+          <div class="rulecard">
+            <h4><span class="bpbadge">≤ 1020px</span></h4>
+            <p>Sidebar chuyển thành thanh trên (topbar mở rộng); split 2 cột về 1; chat ẩn cột hồ sơ bên phải; doc toc thành hàng ngang.</p>
+          </div>
+          <div class="rulecard">
+            <h4><span class="bpbadge">≤ 760px</span></h4>
+            <p>Mọi lưới về 1 cột; nav pills chuyển menu gọn; chat 1 cột (danh sách → hội thoại); form full-width; ẩn sticker trang trí lớn.</p>
+          </div>
+        </div>
+        <div class="scroll-x" style="margin-top:14px">
+          <table>
+            <thead><tr><th>Khu vực</th><th>Desktop ≥1181</th><th>1180–1021</th><th>1020–761</th><th>≤760</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Sidebar app</strong></td><td>252px cố định</td><td>224px</td><td>Thanh trên</td><td>Thanh trên + menu</td></tr>
+              <tr><td><strong>Lưới thẻ</strong></td><td>3 cột</td><td>2 cột</td><td>2 cột</td><td>1 cột</td></tr>
+              <tr><td><strong>Split 2/3</strong></td><td>2 cột</td><td>2 cột</td><td>1 cột</td><td>1 cột</td></tr>
+              <tr><td><strong>Chat</strong></td><td>3 cột</td><td>2 cột</td><td>2 cột</td><td>1 cột</td></tr>
+              <tr><td><strong>Bảng dữ liệu</strong></td><td>Đầy đủ</td><td>Cuộn ngang</td><td>Cuộn ngang</td><td>Cuộn ngang + cột gọn</td></tr>
+              <tr><td><strong>Sticker/doodle</strong></td><td>Hiện</td><td>Hiện</td><td>Giảm</td><td>Ẩn</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="docsec" id="r2">
+        <h2><span class="numchip">02</span> Bản mobile</h2>
+        <p class="sub">Khung 390×844 (iPhone 14) hiển thị trực tiếp từ prototype.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
+          <div class="device">
+            <div class="device-cap" style="font-size:.74rem"><strong>Trang chủ</strong></div>
+            <div class="device-frame phone-frame">
+              <div class="notch"></div>
+              <div class="device-screen" data-src="../screens/home.html" data-w="390" data-h="844"><iframe title="Mobile trang chủ" style="max-width:100%"></iframe></div>
+            </div>
+            <span class="scrollhint">390×844</span>
+          </div>
+          <div class="device">
+            <div class="device-cap" style="font-size:.74rem"><strong>Bài giảng</strong></div>
+            <div class="device-frame phone-frame">
+              <div class="notch"></div>
+              <div class="device-screen" data-src="../screens/lesson.html" data-w="390" data-h="844"><iframe title="Mobile bài giảng" style="max-width:100%"></iframe></div>
+            </div>
+            <span class="scrollhint">390×844</span>
+          </div>
+          <div class="device">
+            <div class="device-cap" style="font-size:.74rem"><strong>Bảng điểm</strong></div>
+            <div class="device-frame phone-frame">
+              <div class="notch"></div>
+              <div class="device-screen" data-src="../screens/student-dashboard.html" data-w="390" data-h="844"><iframe title="Mobile bảng điểm" style="max-width:100%"></iframe></div>
+            </div>
+            <span class="scrollhint">390×844</span>
+          </div>
+        </div>
+        <div class="caloutline" style="margin-top:14px">Trên mobile, bảng điểm giữ 2 chỉ số mỗi hàng; biểu đồ co theo bề rộng và vẫn đọc được nhãn nhờ cỡ chữ tối thiểu 10px trong SVG.</div>
+      </section>
+
+      <section class="docsec" id="r3">
+        <h2><span class="numchip">03</span> Điều hướng thích ứng</h2>
+        <div class="do-dont">
+          <div class="dd dd--do">
+            <h4>✓ Nên</h4>
+            <ul>
+              <li>Giữ logo và nút hành động chính trên thanh mobile.</li>
+              <li>Ẩn nhãn phụ (breadcrumb, tên người dùng) trước khi ẩn chức năng.</li>
+              <li>Dùng cuộn ngang cho bảng thay vì bóp cột.</li>
+            </ul>
+          </div>
+          <div class="dd dd--dont">
+            <h4>✕ Không nên</h4>
+            <ul>
+              <li>Không ẩn nút “Trò chuyện” — đây là chức năng cốt lõi.</li>
+              <li>Không giảm cỡ chữ dưới 14px cho nội dung chính.</li>
+              <li>Không xếp chồng quá 2 biểu đồ liên tiếp trên mobile.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="docsec" id="r4">
+        <h2><span class="numchip">04</span> Kiểm tra</h2>
+        <ul class="doclist">
+          <li>Thử 1440, 1180, 1020, 768 và 390px trên từng màn hình.</li>
+          <li>Kiểm tra bàn phím: tab qua nav, form đăng nhập, chọn đáp án, gửi chat.</li>
+          <li>Bật “giảm chuyển động” trong hệ điều hành — animation lật thẻ và shimmer dừng lại.</li>
+          <li>Kiểm tra độ tương phản chữ trên nền pastel (tối thiểu 4.5:1 cho nội dung).</li>
+        </ul>
+      </section>
+
+      <div class="row between wrapflex gap-10">
+        <a class="cardlink" href="mockups.html">← Desktop Mockup</a>
+        <a class="cardlink" href="ui-guidelines.html">Tiếp: UI Guidelines →</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trò chuyện · CalculusLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nunito:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/cl.css">
+<script src="../assets/js/cl.js" defer></script>
+</head>
+<body data-role="bare" data-page="chat" data-base="../" data-chatrole="student">
+<div style="max-width:1440px;margin:0 auto;padding:16px 22px 14px;height:100vh;display:flex;flex-direction:column;gap:12px">
+
+  <header class="row between wrapflex gap-12">
+    <div class="row gap-12">
+      <a class="brand" href="../screens/home.html"><span class="brand-mark"><img src="../assets/img/site-logo.png" alt=""></span><span class="brand-name">CalculusLab</span></a>
+      <span class="pill pill--sm pill--plain hide-sm">Trao đổi · Chat sinh viên ↔ giảng viên</span>
+    </div>
+    <div class="row gap-10 wrapflex">
+      <span class="small strong muted hide-sm">Đang xem giao diện:</span>
+      <div class="tabs" style="padding:3px">
+        <button data-chatrole-btn="student" class="active" type="button">Sinh viên</button>
+        <button data-chatrole-btn="teacher" type="button">Giảng viên</button>
+      </div>
+      <a class="btn btn--ghost btn--sm" href="../screens/student-dashboard.html" data-chatback>← Bảng điều khiển</a>
+    </div>
+  </header>
+
+  <div class="chatwrap" style="flex:1;height:auto;min-height:0">
+    <!-- Danh sách hội thoại -->
+    <div class="chatcol chatcol--list">
+      <div class="chat-top" style="justify-content:space-between">
+        <h3>Tin nhắn</h3>
+        <span class="pill pill--sm pill--butter" id="unreadPill">4 chưa đọc</span>
+      </div>
+      <div class="chat-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="input" placeholder="Tìm cuộc trò chuyện…" aria-label="Tìm cuộc trò chuyện">
+      </div>
+      <div class="filterrow" style="margin:4px 14px 8px;gap:6px">
+        <span class="pill pill--sm" style="background:var(--pink-200)">Tất cả</span>
+        <span class="pill pill--sm pill--plain">Chưa đọc</span>
+        <span class="pill pill--sm pill--plain">Lớp</span>
+      </div>
+      <div class="convo-list" id="convoList"></div>
+      <div style="padding:10px 14px;border-top:2px solid var(--line)">
+        <button class="btn btn--ghost btn--sm" type="button" style="width:100%">+ Tin nhắn mới</button>
+      </div>
+    </div>
+
+    <!-- Khung hội thoại -->
+    <div class="chatcol">
+      <div class="chat-top" style="justify-content:space-between">
+        <div class="row gap-10">
+          <span class="avatar avatar--lav" id="peerAvatar">MA</span>
+          <div>
+            <h3 id="chatPeerName">TS. Nguyễn Minh Anh</h3>
+            <span class="small muted strong" id="chatPeerRole">Giảng viên · Đang hoạt động</span>
+          </div>
+        </div>
+        <div class="row gap-8">
+          <button class="iconbtn" aria-label="Gọi thoại" type="button" style="width:34px;height:34px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></button>
+          <button class="iconbtn" aria-label="Xem hồ sơ" type="button" style="width:34px;height:34px" data-chatpeerlink="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button>
+        </div>
+      </div>
+      <div class="chat-thread" id="thread"></div>
+      <div class="chat-composer">
+        <div class="quickreplies" id="quickReplies"></div>
+        <div class="composer-row">
+          <button class="iconbtn" aria-label="Đính kèm" type="button" style="width:36px;height:36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+          <input class="input" id="chatInput" placeholder="Nhập tin nhắn… (Enter để gửi)" aria-label="Nội dung tin nhắn">
+          <button class="sendbtn" id="sendBtn" type="button" aria-label="Gửi tin nhắn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:19px;height:19px"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thông tin ngữ cảnh -->
+    <div class="chatcol chatcol--info chat-side">
+      <div class="side-sec">
+        <h4>Hồ sơ học tập</h4>
+        <div class="profileline">
+          <span class="avatar avatar--pink">BL</span>
+          <div><strong>Trần Bảo Long</strong><span>2551100001 · CSE122.01</span></div>
+        </div>
+      </div>
+      <div class="side-sec">
+        <h4>Ngữ cảnh trao đổi</h4>
+        <div class="contextcard" style="margin-bottom:8px">
+          <span class="sq">lim</span>
+          <div><strong>Giới hạn hàm số</strong><span>Bài giảng · 18 phút</span></div>
+        </div>
+        <div class="contextcard" style="background:var(--pink-100);border-color:var(--pink-200)">
+          <span class="sq" style="background:var(--pink-600)">∂</span>
+          <div><strong>Đạo hàm cơ bản</strong><span>Bài tập · Đã chấm 8.5/10</span></div>
+        </div>
+      </div>
+      <div class="side-sec">
+        <h4>Tiến độ</h4>
+        <div class="mini-stat"><span>Hoàn thành bài giảng</span><b id="infoProgress">68%</b></div>
+        <div class="mini-stat"><span>Điểm trung bình</span><b id="infoAvg">7.6/10</b></div>
+        <div class="meter" style="margin-top:8px"><i style="width:68%"></i></div>
+      </div>
+      <div class="side-sec">
+        <h4>Cần cải thiện</h4>
+        <div class="row gap-6 wrapflex" id="infoWeak"></div>
+      </div>
+      <div class="side-sec">
+        <h4>Ghi chú của giảng viên</h4>
+        <div class="note small" style="margin:0">Trình bày tốt, cần bổ sung kết luận về ý nghĩa hình học của đạo hàm.</div>
+      </div>
+      <p class="small muted" style="margin:0">Phản hồi trung bình: <strong class="strong">trong 2 giờ</strong> · Thứ 2 – Thứ 6</p>
+    </div>
+  </div>
+
+  <p class="small muted center" style="margin:0">Màn hình dùng chung cho cả hai vai trò — dùng nút chuyển “Sinh viên / Giảng viên” để xem cùng một hội thoại từ hai phía.</p>
+</div>
+</body>
+</html>

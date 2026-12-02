@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading / Empty / Error · CalculusLab Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nunito:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/cl.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<script src="../assets/js/cl.js" defer></script>
+</head>
+<body class="docsbody" data-role="docs" data-page="states" data-base="../">
+<div id="topbar"></div>
+<div class="docwrap">
+
+  <section class="doc-hero">
+    <span class="pill pill--sm" style="background:#fff">DOC 08 · Trạng thái hệ thống</span>
+    <h1>Loading / Empty / Error</h1>
+    <p>Ba trạng thái nền tảng cùng các biến thể (offline, 403, 404, toast) được thiết kế cho từng loại màn hình. Nguyên tắc chung: giữ bố cục ổn định, nói rõ chuyện gì đang xảy ra và luôn có lối thoát.</p>
+    <div class="doc-badges">
+      <span class="pill pill--sm">Skeleton theo nội dung</span>
+      <span class="pill pill--sm">Empty có hành động</span>
+      <span class="pill pill--sm">Error thử lại được</span>
+    </div>
+    <span class="sticker" data-doodle="bolt" style="width:34px;right:48px;top:30px"></span>
+  </section>
+
+  <div class="docsgrid">
+    <aside class="doctoc">
+      <h4>Trên trang này</h4>
+      <a href="#e1">Nguyên tắc</a>
+      <a href="#e2">Bộ trạng thái</a>
+      <a href="#e3">Ma trận theo màn hình</a>
+      <a href="#e4">Toast &amp; thông báo</a>
+      <a href="#e5">Kiểm thử</a>
+      <div class="sep"></div>
+      <a href="ui-guidelines.html">← UI Guidelines</a>
+      <a href="../screens/notifications.html">Màn hình S16 →</a>
+    </aside>
+
+    <div class="docs-main">
+      <section class="docsec" id="e1">
+        <h2><span class="numchip">01</span> Nguyên tắc</h2>
+        <div class="rulegrid">
+          <div class="rulecard"><h4>Loading</h4><p>Chỉ hiện sau 300ms. Skeleton mô phỏng đúng khối nội dung (bảng, biểu đồ, danh sách), không dùng một spinner chung cho cả trang.</p></div>
+          <div class="rulecard"><h4>Empty</h4><p>Minh hoạ nhỏ + 1 câu giải thích + 1 hành động. Phân biệt “chưa có dữ liệu” và “không tìm thấy kết quả”.</p></div>
+          <div class="rulecard"><h4>Error</h4><p>Nói việc cần làm, giữ dữ liệu đã nhập, cho phép thử lại. Lỗi 403/404 có lối về trang an toàn.</p></div>
+        </div>
+        <div class="caloutline" style="margin-top:12px">Không bao giờ để màn hình trắng. Nếu một khối lỗi, các khối còn lại vẫn hiển thị bình thường.</div>
+      </section>
+
+      <section class="docsec" id="e2">
+        <h2><span class="numchip">02</span> Bộ trạng thái</h2>
+        <div class="stategrid">
+          <div class="statebox">
+            <div class="head"><strong>Loading · bảng dữ liệu</strong><span class="chip chip--neutral">S05 · S13</span></div>
+            <div class="body">
+              <div class="sk-row"><span class="sk sk-av"></span><div class="sk-lines"><div class="sk" style="height:10px;width:56%"></div><div class="sk" style="height:8px;width:36%"></div></div><div class="sk" style="height:20px;width:56px"></div></div>
+              <div class="sk-row"><span class="sk sk-av"></span><div class="sk-lines"><div class="sk" style="height:10px;width:66%"></div><div class="sk" style="height:8px;width:44%"></div></div><div class="sk" style="height:20px;width:56px"></div></div>
+              <div class="sk-row"><span class="sk sk-av"></span><div class="sk-lines"><div class="sk" style="height:10px;width:48%"></div><div class="sk" style="height:8px;width:30%"></div></div><div class="sk" style="height:20px;width:56px"></div></div>
+            </div>
+          </div>
+
+          <div class="statebox">
+            <div class="head"><strong>Loading · biểu đồ</strong><span class="chip chip--neutral">S05 · S09</span></div>
+            <div class="body">
+              <div class="sk" style="height:12px;width:40%"></div>
+              <div class="row gap-8" style="align-items:flex-end;height:96px">
+                <div class="sk" style="flex:1;height:46%"></div><div class="sk" style="flex:1;height:70%"></div>
+                <div class="sk" style="flex:1;height:54%"></div><div class="sk" style="flex:1;height:88%"></div>
+                <div class="sk" style="flex:1;height:62%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="statebox">
+            <div class="head"><strong>Empty · chưa có bài nộp</strong><span class="chip chip--info">S05</span></div>
+            <div class="body" style="text-align:center;align-items:center">
+              <span class="sticker" style="position:static;width:52px" data-doodle="cloud"></span>
+              <div><strong class="small">Chưa có bài nộp nào</strong><p class="small muted" style="font-weight:600;margin-top:2px">Bài làm đầu tiên sẽ xuất hiện ở đây sau khi em nộp.</p></div>
+              <a class="btn btn--pink btn--sm" href="../screens/practice.html">Làm bài ngay</a>
+            </div>
+          </div>
+
+          <div class="statebox">
+            <div class="head"><strong>Empty · không có kết quả</strong><span class="chip chip--info">S13</span></div>
+            <div class="body" style="text-align:center;align-items:center">
+              <span class="sticker" style="position:static;width:46px" data-doodle="star"></span>
+              <div><strong class="small">Không tìm thấy tài khoản</strong><p class="small muted" style="font-weight:600;margin-top:2px">Thử từ khoá khác hoặc bỏ bộ lọc vai trò.</p></div>
+              <button class="btn btn--ghost btn--sm" type="button">Xoá bộ lọc</button>
+            </div>
+          </div>
+
+          <div class="statebox">
+            <div class="head"><strong>Error · mất kết nối</strong><span class="chip chip--bad">S05 · S15</span></div>
+            <div class="body">
+              <div class="errbox">
+                <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
+                <h4>Không tải được dữ liệu</h4>
+                <p>Kiểm tra kết nối mạng rồi thử lại. Dữ liệu đã nhập vẫn được giữ.</p>
+                <button class="btn btn--pink btn--sm" type="button">Thử lại</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="statebox">
+            <div class="head"><strong>Error · không có quyền</strong><span class="chip chip--bad">403</span></div>
+            <div class="body">
+              <div class="errbox">
+                <span class="icon" style="background:var(--butter-100);color:var(--warn)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+                <h4>Bạn không có quyền truy cập</h4>
+                <p>Trang này chỉ dành cho vai trò khác. Quay về bảng điều khiển của bạn.</p>
+                <a class="btn btn--ghost btn--sm" href="../screens/student-dashboard.html">Về bảng điều khiển</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="statebox">
+            <div class="head"><strong>Offline · thanh cảnh báo</strong><span class="chip chip--warn">Toàn cục</span></div>
+            <div class="body">
+              <div class="toast toast--warn" style="box-shadow:none"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>Bạn đang ngoại tuyến — nội dung mới sẽ tải khi có mạng.</div>
+              <div class="toast" style="box-shadow:none"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span>Đã đồng bộ lại dữ liệu.</div>
+            </div>
+          </div>
+
+          <div class="statebox">
+            <div class="head"><strong>404 · không tìm thấy trang</strong><span class="chip chip--bad">404</span></div>
+            <div class="body">
+              <div class="errbox">
+                <span class="icon" style="background:var(--pink-100);color:#C22F4A;font-family:var(--font-math);font-size:1.2rem">∂</span>
+                <h4>Trang không tồn tại</h4>
+                <p>Đường dẫn có thể đã đổi. Thử về trang chủ hoặc mở gallery đồ thị.</p>
+                <div class="row gap-8" style="justify-content:center"><a class="btn btn--pink btn--sm" href="../screens/home.html">Về trang chủ</a><a class="btn btn--ghost btn--sm" href="../screens/gallery.html">Gallery</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="docsec" id="e3">
+        <h2><span class="numchip">03</span> Ma trận trạng thái theo màn hình</h2>
+        <div class="scroll-x">
+          <table class="invtable">
+            <thead><tr><th>Màn hình</th><th>Loading</th><th>Empty</th><th>Error</th><th>Ghi chú</th></tr></thead>
+            <tbody>
+              <tr><td><strong>S01 Trang chủ</strong></td><td>Skeleton thẻ</td><td>Không có bài mới</td><td>Ảnh lỗi → khối màu</td><td>Không chặn CTA</td></tr>
+              <tr><td><strong>S04 Đăng nhập</strong></td><td>Nút xoay trong nút</td><td>—</td><td>Sai mật khẩu / mất mạng</td><td>Giữ email đã nhập</td></tr>
+              <tr><td><strong>S05 Bảng điểm</strong></td><td>Skeleton bảng + biểu đồ</td><td>Chưa có bài nộp</td><td>Không tải được điểm</td><td>Hiện điểm cũ nếu có cache</td></tr>
+              <tr><td><strong>S06 Bài giảng</strong></td><td>Skeleton nội dung</td><td>—</td><td>Không tải đồ thị</td><td>Vẫn đọc được văn bản</td></tr>
+              <tr><td><strong>S07 Luyện tập</strong></td><td>Nút kiểm tra chờ</td><td>Hết câu hỏi</td><td>Nộp thất bại</td><td>Lưu đáp án đã chọn</td></tr>
+              <tr><td><strong>S09 Thống kê lớp</strong></td><td>Skeleton biểu đồ</td><td>Lớp chưa có dữ liệu</td><td>Không tải bảng lớp</td><td>Chỉ số vẫn hiện</td></tr>
+              <tr><td><strong>S10 Chấm bài</strong></td><td>Skeleton bài làm</td><td>Chưa chọn bài</td><td>Lưu nháp thất bại</td><td>Giữ điểm đã nhập</td></tr>
+              <tr><td><strong>S13 Tài khoản</strong></td><td>Skeleton bảng</td><td>Không có kết quả</td><td>Không tải danh sách</td><td>Giữ bộ lọc</td></tr>
+              <tr><td><strong>S15 Trò chuyện</strong></td><td>Bong bóng chờ</td><td>Chưa có hội thoại</td><td>Gửi thất bại</td><td>Hiện “Gửi lại”</td></tr>
+              <tr><td><strong>S16 Thông báo</strong></td><td>Skeleton danh sách</td><td>Không có thông báo</td><td>Không tải thông báo</td><td>Có nút thử lại</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="docsec" id="e4">
+        <h2><span class="numchip">04</span> Toast &amp; thông báo</h2>
+        <p class="sub">Toast xuất hiện góc phải dưới, tự ẩn sau 3.2 giây, tối đa 3 toast cùng lúc.</p>
+        <div class="preview">
+          <button class="btn btn--pink btn--sm" type="button" data-toast="Đã lưu ghi chú">Thử toast thành công</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-toast="Đã gửi nhận xét cho sinh viên">Thử toast khác</button>
+        </div>
+        <div class="stack gap-8" style="margin-top:12px;max-width:460px">
+          <div class="toast"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span>Đã công bố điểm cho 3 bài nộp.</div>
+          <div class="toast toast--warn"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>Bài nộp đã quá hạn chấm 1 ngày.</div>
+          <div class="toast toast--danger"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Không gửi được tin nhắn. Kiểm tra kết nối.</div>
+        </div>
+        <p style="margin-top:12px">Toast không dùng cho lỗi cần quyết định (sai mật khẩu, mất quyền); các lỗi đó hiển thị inline hoặc toàn khối.</p>
+      </section>
+
+      <section class="docsec" id="e5">
+        <h2><span class="numchip">05</span> Kiểm thử</h2>
+        <ul class="doclist">
+          <li>Ngắt mạng khi đang mở S05, S13, S15 — kiểm tra thông báo và nút thử lại.</li>
+          <li>Đăng nhập sai 3 lần — thông báo inline, không mất email.</li>
+          <li>Mở S16 với ?state=empty và ?state=error (tham số mô phỏng trong prototype).</li>
+          <li>Bật trình đọc màn hình — skeleton có aria-busy, lỗi có role="alert".</li>
+        </ul>
+        <div class="note">Trạng thái đầy đủ có thể xem tại <a href="../screens/notifications.html"><strong>màn hình S16 · Thông báo &amp; trạng thái</strong></a>.</div>
+      </section>
+
+      <div class="row between wrapflex gap-10">
+        <a class="cardlink" href="ui-guidelines.html">← UI Guidelines</a>
+        <a class="cardlink" href="../screens/home.html">Mở prototype →</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

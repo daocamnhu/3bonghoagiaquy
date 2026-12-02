@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soạn bài giảng · CalculusLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nunito:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/cl.css">
+<script src="../assets/js/cl.js" defer></script>
+</head>
+<body data-role="teacher" data-page="editor" data-base="../">
+<div id="topbar"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main>
+    <div class="pagehead">
+      <div>
+        <span class="pill pill--sm">Giảng dạy · Giải tích 1 · Chương 3</span>
+        <h1 class="mt-8">Soạn bài giảng</h1>
+        <p class="lead mt-8" style="max-width:620px">Tạo và chỉnh sửa bài giảng tương tác. Bản nháp được lưu tự động, chỉ hiển thị với sinh viên sau khi xuất bản.</p>
+      </div>
+      <div class="pagehead-actions">
+        <span class="pill pill--sm pill--butter">Bản nháp · Lưu 1 phút trước</span>
+        <a class="btn btn--ghost btn--sm" href="teacher-dashboard.html">← Về thống kê</a>
+      </div>
+    </div>
+
+    <div class="split23" style="grid-template-columns:1.6fr 1fr;align-items:start">
+      <div class="card">
+        <div class="card-head"><h3>Thông tin bài giảng</h3><span class="chip chip--plain">Bắt buộc *</span></div>
+
+        <div class="field">
+          <label for="edTitle">Tiêu đề bài giảng *</label>
+          <input class="input" id="edTitle" value="Tích phân từng phần">
+        </div>
+
+        <div class="row gap-12 wrapflex" style="gap:12px">
+          <div class="field grow" style="min-width:200px">
+            <label for="edChapter">Chương</label>
+            <select class="select" id="edChapter">
+              <option>Chương 1 · Giới hạn &amp; liên tục</option>
+              <option>Chương 2 · Đạo hàm &amp; ứng dụng</option>
+              <option selected>Chương 3 · Tích phân</option>
+              <option>Chương 4 · Chuỗi số</option>
+            </select>
+          </div>
+          <div class="field" style="width:150px">
+            <label for="edTime">Thời lượng (phút)</label>
+            <input class="input" id="edTime" type="number" value="25">
+          </div>
+          <div class="field" style="width:170px">
+            <label for="edLevel">Độ khó</label>
+            <select class="select" id="edLevel">
+              <option>Cơ bản</option>
+              <option selected>Trung bình</option>
+              <option>Nâng cao</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="edSum">Mô tả ngắn</label>
+          <input class="input" id="edSum" value="Phương pháp đặt u và dv để tính tích phân của tích hai hàm.">
+          <span class="hint">Hiển thị trong danh sách bài giảng và kết quả tìm kiếm.</span>
+        </div>
+
+        <div class="field" style="margin-bottom:8px">
+          <label for="edBody">Nội dung bài giảng</label>
+          <div class="row gap-6 wrapflex" style="margin-bottom:6px">
+            <span class="pill pill--sm pill--plain">B</span>
+            <span class="pill pill--sm pill--plain"><i>I</i></span>
+            <span class="pill pill--sm pill--plain">H₁</span>
+            <span class="pill pill--sm pill--plain">• Danh sách</span>
+            <span class="pill pill--sm pill--plain">∫ Công thức</span>
+            <span class="pill pill--sm pill--plain">🖼 Ảnh</span>
+            <span class="pill pill--sm pill--plain">▶ Video</span>
+          </div>
+          <textarea class="textarea" id="edBody" rows="6" style="min-height:150px">Công thức tích phân từng phần:
+
+∫ u dv = u·v − ∫ v du
+
+Các bước thực hiện:
+1. Chọn u (dễ đạo hàm) và dv (dễ nguyên hàm).
+2. Tính du và v.
+3. Áp dụng công thức và rút gọn.</textarea>
+        </div>
+
+        <div style="border:2px dashed var(--line);border-radius:16px;padding:12px 14px;background:var(--pink-50);margin-bottom:14px">
+          <div class="row between"><strong class="small">Xem trước công thức</strong><span class="chip chip--plain">LaTeX</span></div>
+          <div class="formula" style="margin-top:8px">∫ u·dv = u·v − ∫ v·du</div>
+        </div>
+
+        <div class="field">
+          <label for="edTags">Thẻ chủ đề</label>
+          <input class="input" id="edTags" value="Tích phân, Từng phần, Chương 3">
+        </div>
+
+        <div class="card" style="padding:12px 14px;box-shadow:none;background:#FFFAFC;margin-bottom:14px">
+          <div class="row between">
+            <div><strong class="small">Tệp đính kèm</strong><div class="small muted strong">slide-tich-phan.pdf · 1.8 MB</div></div>
+            <button class="btn btn--ghost btn--sm" type="button">Thay tệp</button>
+          </div>
+        </div>
+
+        <div class="row between wrapflex gap-10" style="padding-top:12px;border-top:2px solid var(--line)">
+          <label class="check"><input type="checkbox" checked> Hiển thị ngay sau khi xuất bản</label>
+          <div class="row gap-8">
+            <button class="btn btn--ghost" type="button">Lưu nháp</button>
+            <button class="btn btn--hot" type="button">Xuất bản bài giảng</button>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <div class="card-head"><h3>Bài giảng trong chương</h3><span class="chip chip--plain">3 bài</span></div>
+          <div class="stack gap-8">
+            <div class="row between" style="padding:10px 12px;border:2px solid var(--pink-300);border-radius:12px;background:var(--pink-50)">
+              <div><strong class="small">Tích phân từng phần</strong><div class="small muted strong">Bản nháp · 25 phút</div></div>
+              <span class="chip chip--warn">Đang sửa</span>
+            </div>
+            <div class="row between" style="padding:10px 12px;border:2px solid var(--line);border-radius:12px">
+              <div><strong class="small">Tích phân xác định</strong><div class="small muted strong">Đã xuất bản · 20 phút</div></div>
+              <span class="chip chip--ok">Mở</span>
+            </div>
+            <div class="row between" style="padding:10px 12px;border:2px solid var(--line);border-radius:12px">
+              <div><strong class="small">Ứng dụng tích phân</strong><div class="small muted strong">Đã xuất bản · 22 phút</div></div>
+              <span class="chip chip--ok">Mở</span>
+            </div>
+          </div>
+          <button class="btn btn--ghost btn--sm" type="button" style="width:100%;margin-top:12px">+ Bài giảng mới</button>
+        </div>
+
+        <div class="card card--lav mt-16">
+          <div class="card-head"><h3 class="h-3">Mẹo soạn bài</h3></div>
+          <div class="stack gap-10 small strong" style="color:var(--ink-2)">
+            <div>• Chèn đồ thị tương tác ở phần định nghĩa.</div>
+            <div>• Chia nội dung thành 3–4 khối ngắn, mỗi khối 1 công thức.</div>
+            <div>• Thêm 2 câu hỏi luyện tập cuối bài.</div>
+          </div>
+        </div>
+
+        <div class="note mt-16">Bản nháp tự động lưu mỗi 30 giây. Sinh viên chỉ thấy bài giảng sau khi bấm “Xuất bản”.</div>
+      </aside>
+    </div>
+  </main>
+</div>
+</body>
+</html>

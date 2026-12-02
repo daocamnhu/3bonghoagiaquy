@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen Inventory · CalculusLab Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nunito:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/cl.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<script src="../assets/js/cl.js" defer></script>
+</head>
+<body class="docsbody" data-role="docs" data-page="inventory" data-base="../">
+<div id="topbar"></div>
+<div class="docwrap">
+
+  <section class="doc-hero">
+    <span class="pill pill--sm" style="background:#fff">DOC 03 · Danh mục màn hình</span>
+    <h1>Screen Inventory</h1>
+    <p>16 màn hình nền tảng của 4 vai trò, kèm mục đích, thành phần chính và các trạng thái đã thiết kế. Mỗi dòng liên kết trực tiếp tới màn hình tương ứng trong prototype.</p>
+    <div class="doc-badges">
+      <span class="pill pill--sm">16 màn hình</span>
+      <span class="pill pill--sm">4 vai trò</span>
+      <span class="pill pill--sm">Có link mở trực tiếp</span>
+    </div>
+    <span class="sticker" data-doodle="pencil" style="width:84px;right:40px;top:30px"></span>
+  </section>
+
+  <div class="docsgrid">
+    <aside class="doctoc">
+      <h4>Trên trang này</h4>
+      <a href="#i1">Danh mục 16 màn hình</a>
+      <a href="#i2">Chú giải trạng thái</a>
+      <a href="#i3">Màn hình dùng chung</a>
+      <div class="sep"></div>
+      <a href="user-flow.html">← User Flow</a>
+      <a href="wireframes.html">Wireframe →</a>
+    </aside>
+
+    <div class="docs-main">
+      <section class="docsec" id="i1">
+        <h2><span class="numchip">01</span> Danh mục 16 màn hình</h2>
+        <p class="sub">Bấm “Mở” để xem giao diện thật trong prototype.</p>
+        <div class="scroll-x">
+          <table class="invtable">
+            <thead>
+              <tr><th>ID</th><th>Màn hình</th><th>Vai trò</th><th>Mục đích</th><th>Thành phần chính</th><th>Trạng thái</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="id">S01</td><td><strong>Trang chủ</strong></td><td>Khách</td><td>Giới thiệu sản phẩm, dẫn vào học thử</td><td>Hero + mascot, 3 thẻ điểm nhấn, bài giảng mới, CTA</td><td>Loading · Empty</td><td><a class="cardlink" href="../screens/home.html">Mở</a></td></tr>
+              <tr><td class="id">S02</td><td><strong>Khóa học</strong></td><td>Khách</td><td>Xem danh sách khóa và chương</td><td>Tab lọc, 3 thẻ khóa, chip chương, CTA</td><td>Loading · Empty</td><td><a class="cardlink" href="../screens/courses.html">Mở</a></td></tr>
+              <tr><td class="id">S03</td><td><strong>Gallery đồ thị</strong></td><td>Khách</td><td>Khám phá đồ thị hàm số mẫu</td><td>Lọc hàm, 4 thẻ đồ thị SVG, ghi chú</td><td>Empty</td><td><a class="cardlink" href="../screens/gallery.html">Mở</a></td></tr>
+              <tr><td class="id">S04</td><td><strong>Đăng nhập / Đăng ký</strong></td><td>Khách</td><td>Vào lớp hoặc tạo tài khoản</td><td>Panel đôi, minh hoạ mascot, form, demo 3 vai trò</td><td>Loading · Error (sai mật khẩu)</td><td><a class="cardlink" href="../screens/auth.html">Mở</a></td></tr>
+              <tr><td class="id">S05</td><td><strong>Bảng điểm &amp; tiến độ</strong></td><td>Sinh viên</td><td>Theo dõi điểm, bài nộp, tiến độ chương</td><td>4 chỉ số, 2 biểu đồ, bảng nộp bài, tiến độ</td><td>Loading · Empty · Error</td><td><a class="cardlink" href="../screens/student-dashboard.html">Mở</a></td></tr>
+              <tr><td class="id">S06</td><td><strong>Bài giảng tương tác</strong></td><td>Sinh viên</td><td>Học lý thuyết với đồ thị động</td><td>Nội dung, công thức, đồ thị + thanh trượt, ghi chú, mục lục</td><td>Loading · Error</td><td><a class="cardlink" href="../screens/lesson.html">Mở</a></td></tr>
+              <tr><td class="id">S07</td><td><strong>Luyện tập từng bước</strong></td><td>Sinh viên</td><td>Làm bài và xem lời giải chi tiết</td><td>Câu hỏi 4 lựa chọn, nút kiểm tra, 4 bước giải</td><td>Loading · Empty · Error</td><td><a class="cardlink" href="../screens/practice.html">Mở</a></td></tr>
+              <tr><td class="id">S08</td><td><strong>Flashcard công thức</strong></td><td>Sinh viên</td><td>Ôn nhanh công thức</td><td>Thẻ lật, tiến độ ôn, câu đố nhanh</td><td>Empty</td><td><a class="cardlink" href="../screens/flashcards.html">Mở</a></td></tr>
+              <tr><td class="id">S09</td><td><strong>Thống kê lớp học</strong></td><td>Giảng viên</td><td>Nắm tình hình lớp và sinh viên</td><td>4 chỉ số, phân bố điểm, bảng lớp, chủ đề yếu</td><td>Loading · Empty · Error</td><td><a class="cardlink" href="../screens/teacher-dashboard.html">Mở</a></td></tr>
+              <tr><td class="id">S10</td><td><strong>Chấm bài</strong></td><td>Giảng viên</td><td>Chấm bài theo rubric và phản hồi</td><td>Hàng đợi, bài làm, rubric, nhận xét, công bố</td><td>Empty (chưa chọn bài) · Loading</td><td><a class="cardlink" href="../screens/grading.html">Mở</a></td></tr>
+              <tr><td class="id">S11</td><td><strong>Soạn bài giảng</strong></td><td>Giảng viên</td><td>Tạo và xuất bản bài giảng</td><td>Form thông tin, trình soạn, xem trước công thức</td><td>Error (bỏ trống tiêu đề)</td><td><a class="cardlink" href="../screens/editor.html">Mở</a></td></tr>
+              <tr><td class="id">S12</td><td><strong>Bảng điều khiển</strong></td><td>Quản trị</td><td>Tổng quan toàn hệ thống</td><td>4 chỉ số, biểu đồ truy cập, phân bố vai trò, hệ thống</td><td>Loading · Error</td><td><a class="cardlink" href="../screens/admin-dashboard.html">Mở</a></td></tr>
+              <tr><td class="id">S13</td><td><strong>Quản lý tài khoản</strong></td><td>Quản trị</td><td>Tìm, lọc, khóa, phân quyền</td><td>Bộ lọc, bảng 8 tài khoản, phân trang, phân quyền</td><td>Loading · Empty (không kết quả)</td><td><a class="cardlink" href="../screens/admin-users.html">Mở</a></td></tr>
+              <tr><td class="id">S14</td><td><strong>Khóa học &amp; chương</strong></td><td>Quản trị</td><td>Quản lý cấu trúc nội dung</td><td>3 thẻ khóa, cây chương, form thông tin</td><td>Empty</td><td><a class="cardlink" href="../screens/admin-courses.html">Mở</a></td></tr>
+              <tr><td class="id">S15</td><td><strong>Trò chuyện</strong></td><td>Sinh viên · Giảng viên</td><td>Trao đổi trực tiếp hai chiều</td><td>3 cột: hội thoại, khung chat, hồ sơ ngữ cảnh</td><td>Loading · Empty · Error</td><td><a class="cardlink" href="../screens/chat.html">Mở</a></td></tr>
+              <tr><td class="id">S16</td><td><strong>Thông báo &amp; trạng thái</strong></td><td>Dùng chung</td><td>Xem thông báo và trạng thái hệ thống</td><td>Danh sách thông báo, skeleton, lỗi, empty</td><td>Loading · Empty · Error</td><td><a class="cardlink" href="../screens/notifications.html">Mở</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="legendrows">
+          <span>16 màn hình</span><span>4 vai trò</span><span>6 màn hình có đủ 3 trạng thái</span>
+        </div>
+      </section>
+
+      <section class="docsec" id="i2">
+        <h2><span class="numchip">02</span> Chú giải trạng thái</h2>
+        <p class="sub">Mỗi màn hình tối thiểu có trạng thái tải; các màn hình dữ liệu có thêm empty và error.</p>
+        <div class="rulegrid">
+          <div class="rulecard"><h4>Loading</h4><p>Skeleton đúng hình dạng nội dung, hiện sau 300ms để tránh nhấp nháy. Không dùng spinner toàn trang cho bảng nhỏ.</p></div>
+          <div class="rulecard"><h4>Empty</h4><p>Minh hoạ nhẹ + một câu giải thích + hành động tiếp theo. Ví dụ: “Chưa có bài nộp nào — Mời lớp làm bài”.</p></div>
+          <div class="rulecard"><h4>Error</h4><p>Nêu việc gì xảy ra, giữ dữ liệu đã nhập, cho phép thử lại. Không hiển thị mã lỗi thô cho sinh viên.</p></div>
+        </div>
+        <div class="row gap-8 wrapflex" style="margin-top:12px">
+          <span class="chip chip--ok">Thành công</span><span class="chip chip--warn">Cảnh báo / chờ</span><span class="chip chip--bad">Lỗi / khóa</span><span class="chip chip--info">Thông tin</span><span class="chip chip--neutral">Trung tính</span>
+        </div>
+      </section>
+
+      <section class="docsec" id="i3">
+        <h2><span class="numchip">03</span> Màn hình dùng chung &amp; quy ước</h2>
+        <ul class="doclist">
+          <li>S15 dùng chung cho sinh viên và giảng viên; nội dung hội thoại giống nhau, chỉ đổi phía hiển thị.</li>
+          <li>S16 gom thông báo hệ thống và các trạng thái toàn cục (mất kết nối, 403, 404).</li>
+          <li>Mọi màn hình app đều có topbar + sidebar; khách chỉ có topbar công khai.</li>
+          <li>Nút quay lại trang công khai nằm ở chân sidebar.</li>
+        </ul>
+        <div class="caloutline">Dữ liệu hiển thị là giả lập nhưng nhất quán: Trần Bảo Long (SV), TS. Nguyễn Minh Anh (GV), Phạm Quốc Hưng (Admin), lớp CSE122.01 có 6 sinh viên, điểm TB 7.3.</div>
+      </section>
+
+      <div class="row between wrapflex gap-10">
+        <a class="cardlink" href="user-flow.html">← User Flow</a>
+        <a class="cardlink" href="wireframes.html">Tiếp: Wireframe →</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

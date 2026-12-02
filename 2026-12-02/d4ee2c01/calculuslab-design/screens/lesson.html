@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giới hạn hàm số · CalculusLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nunito:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/cl.css">
+<script src="../assets/js/cl.js" defer></script>
+</head>
+<body data-role="student" data-page="lesson" data-base="../">
+<div id="topbar"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main>
+    <div class="row between wrapflex" style="margin-bottom:14px">
+      <div class="row gap-8 small strong muted wrapflex">
+        <span>Giải tích 1</span><span>/</span><span>Giới hạn &amp; liên tục</span><span>/</span><span style="color:var(--ink)">Bài giảng</span>
+      </div>
+      <a class="btn btn--ghost btn--sm" href="courses.html">← Đề cương</a>
+    </div>
+
+    <div class="lesson-grid">
+      <article class="article-card">
+        <div class="row gap-8 wrapflex" style="margin-bottom:10px">
+          <span class="chip chip--pink">Đồ thị động</span>
+          <span class="chip chip--ok">Có đồ thị tương tác</span>
+          <span class="chip chip--neutral">Chưa học</span>
+        </div>
+        <h1>Giới hạn hàm số</h1>
+        <div class="article-meta">
+          <span class="pill pill--sm pill--ghost">⏱ 18 phút</span>
+          <span class="pill pill--sm pill--ghost">Chương 1 · Bài 1</span>
+          <span class="pill pill--sm pill--ghost">Giảng viên: TS. Nguyễn Minh Anh</span>
+        </div>
+
+        <div class="article-body">
+          <p>Giới hạn mô tả hành vi của hàm số khi biến tiến gần một điểm. Thay vì tính giá trị tại điểm đó, ta quan sát xu hướng.</p>
+          <div><span class="formula">lim<sub>x→a</sub> f(x) = L</span></div>
+          <p>Trên đồ thị, nếu hai phía trái và phải của a cùng “hội tụ” về một độ cao L thì giới hạn tồn tại và bằng L.</p>
+
+          <div class="callout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+            <div>Kéo thanh trượt x₀ trên đồ thị: tiếp tuyến xoay theo, và hệ số góc k chính là f′(x₀).</div>
+          </div>
+
+          <section class="graphcard">
+            <div class="graphcard__head">
+              <span class="pill pill--sm" style="background:#fff">Đồ thị tương tác</span>
+              <h4>f(x) = sin x</h4>
+              <span class="small muted strong" style="margin-left:auto">Canvas · 640 × 340</span>
+            </div>
+            <svg id="graph" viewBox="0 0 640 340" role="img" aria-label="Đồ thị f(x)=sin x với tiếp tuyến và tổng Riemann"></svg>
+            <div class="graph-controls">
+              <div class="control">
+                <label>Tiếp điểm x₀ <b><span id="x0v">1.0</span></b></label>
+                <input id="x0" type="range" min="-3.1" max="3.1" step="0.1" value="1">
+              </div>
+              <div class="control">
+                <label>Số hình chữ nhật n <b><span id="nv">8</span></b></label>
+                <input id="n" type="range" min="4" max="40" step="1" value="8">
+              </div>
+            </div>
+            <div class="graph-toggles">
+              <label class="gtoggle"><input type="checkbox" id="tgTan" checked> Tiếp tuyến</label>
+              <label class="gtoggle"><input type="checkbox" id="tgRie" checked> Tổng Riemann</label>
+              <label class="gtoggle"><input type="checkbox" id="tgArea" checked> Miền tích phân</label>
+            </div>
+            <div class="readouts">
+              <div class="readout"><b>Giá trị</b><span id="rFx">f(1.00) = 0.84</span></div>
+              <div class="readout"><b>Đạo hàm</b><span id="rDf">f′(1.00) = 0.54</span></div>
+              <div class="readout" style="grid-column:1/-1"><b>Phương trình tiếp tuyến</b><span id="rTan"></span></div>
+              <div class="readout" style="grid-column:1/-1"><b>Tích phân xấp xỉ</b><span id="rInt"></span></div>
+            </div>
+          </section>
+
+          <div class="row between wrapflex mt-8">
+            <button class="btn btn--mint" style="background:var(--mint-100)" type="button" onclick="this.textContent='✓ Đã đánh dấu đã học';this.style.background='var(--mint)'">✓ Đánh dấu đã học</button>
+            <div class="row gap-8">
+              <a class="btn btn--ghost btn--sm" href="#">← Bài trước</a>
+              <a class="btn btn--pink btn--sm" href="#">Bài sau →</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <div class="aside-card">
+          <h4>Tiến độ khóa học <span class="chip chip--pink" style="margin-left:auto">68%</span></h4>
+          <div class="meter" style="margin-bottom:6px"><i style="width:68%"></i></div>
+          <p class="tiny muted strong">Đã học 5/8 bài trong Giải tích 1.</p>
+        </div>
+
+        <div class="aside-card">
+          <h4>Nội dung khóa</h4>
+          <div class="contentlist">
+            <a class="done" href="#"><span class="idx">✓</span> Giới hạn hàm số</a>
+            <a class="done" href="#"><span class="idx">✓</span> Hàm số liên tục</a>
+            <a href="#"><span class="idx">2</span> Định nghĩa đạo hàm</a>
+            <a href="#"><span class="idx">2</span> Quy tắc tính đạo hàm</a>
+            <a href="#"><span class="idx">3</span> Tiếp tuyến &amp; vi phân <span class="draft">nháp</span></a>
+            <a href="#"><span class="idx">3</span> Tích phân xác định</a>
+            <a href="#"><span class="idx">3</span> Tích phân từng phần</a>
+            <a href="#"><span class="idx">4</span> Chuỗi số <span class="draft">nháp</span></a>
+          </div>
+        </div>
+
+        <div class="aside-card">
+          <h4>Ghi chú của bạn</h4>
+          <textarea class="textarea" style="min-height:92px" placeholder="Ghi lại điều cần nhớ...">Giới hạn chỉ quan tâm xu hướng, không phải giá trị tại điểm.</textarea>
+          <button class="btn btn--pink btn--sm btn--block mt-8" type="button" data-toast="Đã lưu ghi chú">Lưu ghi chú</button>
+        </div>
+
+        <div class="card card--sky">
+          <h4 style="font-size:.95rem;margin-bottom:4px">Cần hỏi thầy?</h4>
+          <p class="tiny" style="font-weight:600;color:var(--ink-2)">Trao đổi ngay trong ngữ cảnh bài giảng này.</p>
+          <a class="btn btn--blue btn--sm btn--block mt-8" href="chat.html">Nhắn giảng viên</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+</body>
+</html>

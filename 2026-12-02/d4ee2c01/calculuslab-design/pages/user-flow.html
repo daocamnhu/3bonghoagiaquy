@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User Flow · CalculusLab Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nunito:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/cl.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<script src="../assets/js/cl.js" defer></script>
+</head>
+<body class="docsbody" data-role="docs" data-page="user-flow" data-base="../">
+<div id="topbar"></div>
+<div class="docwrap">
+
+  <section class="doc-hero">
+    <span class="pill pill--sm" style="background:#fff">DOC 02 · Luồng người dùng</span>
+    <h1>User Flow</h1>
+    <p>Năm luồng chính của CalculusLab: khám phá công khai, học tập của sinh viên, giảng dạy, quản trị và trò chuyện hai chiều. Các bước khớp với màn hình thực tế trong prototype.</p>
+    <div class="doc-badges">
+      <span class="pill pill--sm">5 luồng</span>
+      <span class="pill pill--sm">Có nhánh quyết định</span>
+      <span class="pill pill--sm">Bám màn hình thực</span>
+    </div>
+    <span class="sticker" data-doodle="arrowcurve" style="width:64px;right:44px;top:34px"></span>
+  </section>
+
+  <div class="docsgrid">
+    <aside class="doctoc">
+      <h4>Trên trang này</h4>
+      <a href="#f1">Khách khám phá</a>
+      <a href="#f2">Sinh viên học tập</a>
+      <a href="#f3">Giảng viên giảng dạy</a>
+      <a href="#f4">Quản trị hệ thống</a>
+      <a href="#f5">Trò chuyện hai chiều</a>
+      <div class="sep"></div>
+      <a href="sitemap.html">← Sitemap</a>
+      <a href="inventory.html">Inventory →</a>
+    </aside>
+
+    <div class="docs-main">
+      <section class="docsec" id="f1">
+        <h2><span class="numchip">01</span> Khách khám phá nội dung</h2>
+        <p class="sub">Mục tiêu: hiểu sản phẩm và tạo tài khoản trong dưới 3 phút.</p>
+        <div class="flowcard">
+          <h4><span class="avatar avatar--butter" style="width:26px;height:26px;font-size:.58rem">K</span> Luồng công khai</h4>
+          <div class="flow">
+            <div class="fstep start">Trang chủ<small>S01</small></div>
+            <div class="farrow">→</div>
+            <div class="fstep">Khóa học<small>S02</small></div>
+            <div class="farrow">→</div>
+            <div class="fstep">Gallery đồ thị<small>S03</small></div>
+            <div class="farrow">→</div>
+            <div class="fstep decision">Chọn hành động<small>quyết định</small></div>
+            <div class="farrow">→</div>
+            <div class="fstep end">Đăng ký / Đăng nhập<small>S04</small></div>
+          </div>
+          <div class="flowbranch">
+            <div class="flow">
+              <div class="fstep">Xem bài giảng mẫu<small>S06 · chỉ đọc</small></div>
+              <div class="farrow">→</div>
+              <div class="fstep">Bị chặn tương tác<small>yêu cầu đăng nhập</small></div>
+              <div class="farrow">→</div>
+              <div class="fstep end">Đăng nhập<small>S04</small></div>
+            </div>
+          </div>
+        </div>
+        <p><strong>Điểm rơi:</strong> nếu khách rời trang chủ mà không đăng ký, CTA thứ hai ở cuối trang (“Sẵn sàng học thử?”) giữ nguyên lối vào.</p>
+      </section>
+
+      <section class="docsec" id="f2">
+        <h2><span class="numchip">02</span> Sinh viên học tập</h2>
+        <p class="sub">Mục tiêu: hoàn thành một bài giảng và một lượt luyện tập trong một phiên.</p>
+        <div class="flowcard">
+          <h4><span class="avatar avatar--pink" style="width:26px;height:26px;font-size:.58rem">SV</span> Vòng học chính</h4>
+          <div class="flow">
+            <div class="fstep start">Bảng điểm<small>S05</small></div>
+            <div class="farrow">→</div>
+            <div class="fstep">Bài giảng<small>S06</small></div>
+            <div class="farrow">→</div>
+            <div class="fstep">Luyện tập<small>S07</small></div>
+            <div class="farrow">→</div>
+            <div class="fstep decision">Đáp án đúng?<small>quyết định</small></div>
+            <div class="farrow">→</div>
+            <div class="fstep end">Xem lời giải<small>S07</small></div>
+          </div>
+          <div class="flowbranch">
+            <div class="flow">
+              <div class="fstep">Flashcard<small>S08 · ôn công thức</small></div>
+              <div class="farrow">→</div>
+              <div class="fstep decision">Còn thắc mắc?<small>quyết định</small></div>
+              <div class="farrow">→</div>
+              <div class="fstep end">Hỏi giảng viên<small>S15</small></div>
+            </div>
+          </div>
+        </div>
+        <ul class="doclist">
+          <li>Tiến độ bài giảng được đánh dấu bằng nút “Đã học xong” trong bài.</li>
+          <li>Mỗi lần làm bài, kết quả được ghi vào bảng điểm (màn hình S05).</li>
+          <li>Ghi chú cá nhân lưu theo bài giảng, hiển thị ở cột phải S06.</li>
+        </ul>
+      </section>
+
+      <section class="docsec" id="f3">
+        <h2><span class="numchip">03</span> Giảng viên giảng dạy</h2>
+        <p class="sub">Mục tiêu: nắm tình hình lớp và xử lý hàng đợi chấm bài.</p>
+        <div class="flowcard">
+          <h4><span class="avatar avatar--lav" style="width:26px;height:26px;font-size:.58rem">GV</span> Vòng dạy</h4>
+          <div class="flow">
+            <div class="fstep start">Thống kê lớp<small>S09</small></div>
+            <div class="farrow">→</div>
+            <div class="fstep decision">Có bài chờ?<small>quyết định</small></div>
+            <div class="farrow">→</div>
+            <div class="fstep">Chấm bài<small>S10</small></div>
+            <div class="farrow">→</div>
+            <div class="fstep">Công bố điểm<small>S10</small></div>
+          </div>
+          <div class="flowbranch">
+            <div class="flow">
+              <div class="fstep">Phát hiện chủ đề yếu<small>S09</small></div>
+              <div class="farrow">→</div>
+              <div class="fstep">Soạn bài ôn tập<small>S11</small></div>
+              <div class="farrow">→</div>
+              <div class="fstep end">Xuất bản<small>S11</small></div>
+            </div>
+            <div class="flow">
+              <div class="fstep">Sinh viên cần hỗ trợ<small>S09 · bảng lớp</small></div>
+              <div class="farrow">→</div>
+              <div class="fstep end">Nhắn tin nhắc nhở<small>S15</small></div>
+            </div>
+          </div>
+        </div>
+        <p><strong>Ưu tiên:</strong> danh sách sinh viên “Cần hỗ trợ” luôn nằm trong 2 dòng đầu bảng lớp, kèm nút nhắc nhở.</p>
+      </section>
+
+      <section class="docsec" id="f4">
+        <h2><span class="numchip">04</span> Quản trị hệ thống</h2>
+        <p class="sub">Mục tiêu: kiểm soát tài khoản và cấu trúc nội dung mà không can thiệp vào lớp học.</p>
+        <div class="flowcard">
+          <h4><span class="avatar avatar--blue" style="width:26px;height:26px;font-size:.58rem">AD</span> Luồng quản trị</h4>
+          <div class="flow">
+            <div class="fstep start">Bảng điều khiển<small>S12</small></div>
+            <div class="farrow">→</div>
+            <div class="fstep decision">Cần xử lý gì?<small>quyết định</small></div>
+            <div class="farrow">→</div>
+            <div class="fstep">Tài khoản<small>S13</small></div>
+            <div class="farrow">→</div>
+            <div class="fstep">Khóa / mở khóa<small>S13</small></div>
+          </div>
+          <div class="flowbranch">
+            <div class="flow">
+              <div class="fstep">Cấu trúc khóa học<small>S14</small></div>
+              <div class="farrow">→</div>
+              <div class="fstep decision">Chương đã đủ?<small>quyết định</small></div>
+              <div class="farrow">→</div>
+              <div class="fstep">Thêm chương / bài<small>S14</small></div>
+              <div class="farrow">→</div>
+              <div class="fstep end">Xuất bản<small>S14</small></div>
+            </div>
+          </div>
+        </div>
+        <p>Quản trị không truy cập được dữ liệu học tập cá nhân (điểm, ghi chú) — chỉ trạng thái tài khoản và cấu trúc môn học.</p>
+      </section>
+
+      <section class="docsec" id="f5">
+        <h2><span class="numchip">05</span> Trò chuyện hai chiều</h2>
+        <p class="sub">Một màn hình, hai góc nhìn. Hội thoại mẫu giống nhau từ hai phía để dễ đối chiếu.</p>
+        <div class="flowcard">
+          <h4><span class="avatar avatar--mint" style="width:26px;height:26px;font-size:.58rem">↔</span> Sinh viên ↔ Giảng viên</h4>
+          <div class="flow">
+            <div class="fstep start">Sinh viên mở chat<small>S15</small></div>
+            <div class="farrow">→</div>
+            <div class="fstep">Chọn hội thoại<small>cột trái</small></div>
+            <div class="farrow">→</div>
+            <div class="fstep">Gửi câu hỏi<small>kèm công thức</small></div>
+            <div class="farrow">→</div>
+            <div class="fstep decision">GV trả lời<small>trong 2 giờ</small></div>
+            <div class="farrow">→</div>
+            <div class="fstep end">Sinh viên xác nhận<small>đã hiểu</small></div>
+          </div>
+          <div class="flowbranch">
+            <div class="flow">
+              <div class="fstep">GV mở cùng hội thoại<small>chuyển vai trò</small></div>
+              <div class="farrow">→</div>
+              <div class="fstep">Gửi bài giảng đính kèm<small>ngữ cảnh</small></div>
+              <div class="farrow">→</div>
+              <div class="fstep end">Theo dõi tiến độ<small>cột phải</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="caloutline">Nút chuyển “Sinh viên / Giảng viên” ở đầu trang S15 cho phép xem cùng một hội thoại từ hai phía — phục vụ demo và đánh giá.</div>
+      </section>
+
+      <div class="row between wrapflex gap-10">
+        <a class="cardlink" href="sitemap.html">← Sitemap</a>
+        <a class="cardlink" href="inventory.html">Tiếp: Screen Inventory →</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

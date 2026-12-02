@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chấm bài · CalculusLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nunito:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/cl.css">
+<script src="../assets/js/cl.js" defer></script>
+</head>
+<body data-role="teacher" data-page="grading" data-base="../">
+<div id="topbar"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main>
+    <div class="pagehead">
+      <div>
+        <span class="pill pill--sm">Giảng dạy · Hạn chấm 05/12</span>
+        <h1 class="mt-8">Chấm bài</h1>
+        <p class="lead mt-8" style="max-width:620px">Hàng đợi bài nộp của lớp CSE122.01. Chấm theo rubric, để lại nhận xét và công bố điểm cho sinh viên.</p>
+      </div>
+      <div class="pagehead-actions">
+        <span class="pill pill--butter" id="queueCount">4 bài chờ chấm</span>
+        <button class="btn btn--ghost btn--sm" type="button">Xuất bảng điểm</button>
+      </div>
+    </div>
+
+    <div class="split23" style="grid-template-columns:1fr 1.55fr;align-items:start">
+      <div>
+        <div class="tabs" style="margin-bottom:12px">
+          <button class="active">Chờ chấm <span class="chip chip--pink" style="margin-left:4px">4</span></button>
+          <button>Đã chấm</button>
+          <button>Tất cả</button>
+        </div>
+
+        <div class="stack gap-10" id="gradeQueue">
+          <div class="card" style="padding:14px 16px;border-color:var(--pink-300);box-shadow:0 0 0 3px var(--pink-100)">
+            <div class="row between">
+              <div class="row gap-10">
+                <span class="avatar avatar--pink" style="width:36px;height:36px;font-size:.7rem">BL</span>
+                <div><strong class="small">Trần Bảo Long</strong><div class="small muted strong">Tích phân xác định</div></div>
+              </div>
+              <span class="chip chip--warn">Mới</span>
+            </div>
+            <div class="row between mt-8"><span class="small muted strong">Nộp 28/11 · 20:40</span><span class="chip chip--plain">Đang chấm</span></div>
+          </div>
+
+          <div class="card" style="padding:14px 16px">
+            <div class="row between">
+              <div class="row gap-10">
+                <span class="avatar avatar--lav" style="width:36px;height:36px;font-size:.7rem">TM</span>
+                <div><strong class="small">Ngô Thị Mai</strong><div class="small muted strong">Ứng dụng đạo hàm</div></div>
+              </div>
+              <span class="chip chip--plain">Chờ</span>
+            </div>
+            <div class="row between mt-8"><span class="small muted strong">Nộp 27/11 · 22:05</span><span class="chip chip--plain">Nộp lại lần 2</span></div>
+          </div>
+
+          <div class="card" style="padding:14px 16px">
+            <div class="row between">
+              <div class="row gap-10">
+                <span class="avatar avatar--blue" style="width:36px;height:36px;font-size:.7rem">TH</span>
+                <div><strong class="small">Lê Thu Hà</strong><div class="small muted strong">Giới hạn hàm số</div></div>
+              </div>
+              <span class="chip chip--plain">Chờ</span>
+            </div>
+            <div class="row between mt-8"><span class="small muted strong">Nộp 26/11 · 19:11</span><span class="chip chip--plain">Trễ 2 giờ</span></div>
+          </div>
+
+          <div class="card" style="padding:14px 16px">
+            <div class="row between">
+              <div class="row gap-10">
+                <span class="avatar avatar--butter" style="width:36px;height:36px;font-size:.7rem">GH</span>
+                <div><strong class="small">Võ Gia Hân</strong><div class="small muted strong">Tích phân xác định</div></div>
+              </div>
+              <span class="chip chip--plain">Chờ</span>
+            </div>
+            <div class="row between mt-8"><span class="small muted strong">Nộp 26/11 · 16:30</span><span class="chip chip--plain">Tệp đính kèm</span></div>
+          </div>
+        </div>
+
+        <div class="note mt-16">Chọn một bài trong hàng đợi để bắt đầu chấm. Bài đã chấm có thể mở lại để chỉnh điểm.</div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-head" style="align-items:flex-start">
+            <div class="row gap-10">
+              <span class="avatar avatar--pink" style="width:44px;height:44px">BL</span>
+              <div>
+                <h3>Tích phân xác định</h3>
+                <div class="small muted strong">Trần Bảo Long · 2551100001 · Nộp 28/11/2026 20:40</div>
+              </div>
+            </div>
+            <div class="row gap-6">
+              <button class="iconbtn" aria-label="Bài trước" type="button" style="width:32px;height:32px">‹</button>
+              <button class="iconbtn" aria-label="Bài sau" type="button" style="width:32px;height:32px">›</button>
+            </div>
+          </div>
+
+          <div class="row gap-8 wrapflex" style="margin:6px 0 14px">
+            <span class="chip chip--pink">Bài tập chương 3</span>
+            <span class="chip chip--plain">Tải lên PDF + ảnh</span>
+            <span class="chip chip--ok">Đúng hạn</span>
+          </div>
+
+          <div style="background:var(--pink-50);border:2px dashed var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px">
+            <div class="row between"><strong class="small">Bài làm của sinh viên</strong><a class="cardlink small" href="#" onclick="return false">Mở bản đầy đủ <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></i></a></div>
+            <p class="small strong" style="color:var(--ink-2);margin-top:8px;line-height:1.7">∫₀² (3x² + 2x) dx = [x³ + x²]₀² = (8 + 4) − 0 = 12.</p>
+            <div class="formula" style="margin-top:8px">∫₀² (3x² + 2x) dx = 12</div>
+            <div class="row gap-8 mt-12"><span class="pill pill--sm pill--plain" style="background:#fff">trang-1.jpg</span><span class="pill pill--sm pill--plain" style="background:#fff">trang-2.jpg</span><span class="pill pill--sm pill--plain" style="background:#fff">bai-lam.pdf</span></div>
+          </div>
+
+          <div class="row between" style="margin-bottom:8px"><strong class="small">Chấm theo rubric</strong><span class="small muted strong">Tổng: 100 điểm</span></div>
+          <div class="stack gap-8" style="margin-bottom:14px">
+            <div class="row between gap-10" style="padding:8px 12px;border:2px solid var(--line);border-radius:12px">
+              <div><strong class="small">Trình bày &amp; các bước</strong><div class="small muted strong">Tối đa 30</div></div>
+              <input class="input" type="number" value="26" min="0" max="30" style="width:76px;text-align:center" aria-label="Điểm trình bày">
+            </div>
+            <div class="row between gap-10" style="padding:8px 12px;border:2px solid var(--line);border-radius:12px">
+              <div><strong class="small">Tính nguyên hàm</strong><div class="small muted strong">Tối đa 40</div></div>
+              <input class="input" type="number" value="38" min="0" max="40" style="width:76px;text-align:center" aria-label="Điểm tính nguyên hàm">
+            </div>
+            <div class="row between gap-10" style="padding:8px 12px;border:2px solid var(--line);border-radius:12px">
+              <div><strong class="small">Thay cận &amp; kết luận</strong><div class="small muted strong">Tối đa 20</div></div>
+              <input class="input" type="number" value="18" min="0" max="20" style="width:76px;text-align:center" aria-label="Điểm thay cận">
+            </div>
+            <div class="row between gap-10" style="padding:8px 12px;border:2px solid var(--line);border-radius:12px">
+              <div><strong class="small">Đúng hạn &amp; định dạng</strong><div class="small muted strong">Tối đa 10</div></div>
+              <input class="input" type="number" value="10" min="0" max="10" style="width:76px;text-align:center" aria-label="Điểm định dạng">
+            </div>
+          </div>
+
+          <div class="row between" style="background:var(--blue-100);border:2px solid var(--blue-200);border-radius:14px;padding:10px 14px;margin-bottom:14px">
+            <strong class="small">Điểm tổng kết</strong>
+            <strong style="font-family:var(--font-display);font-size:1.5rem;color:var(--info)">8.5 <span class="small muted">/10</span></strong>
+          </div>
+
+          <label class="field"><span class="label">Nhận xét cho sinh viên</span>
+            <textarea class="textarea" rows="3" placeholder="Viết nhận xét…">Trình bày rõ ràng, các bước tính đúng. Cần bổ sung kết luận về ý nghĩa hình học của tích phân xác định.</textarea>
+          </label>
+          <div class="row gap-6 wrapflex" style="margin:8px 0 12px">
+            <span class="pill pill--sm pill--plain">Trình bày tốt</span>
+            <span class="pill pill--sm pill--plain">Cần kết luận</span>
+            <span class="pill pill--sm pill--plain">Xem lại bước 2</span>
+            <span class="pill pill--sm pill--plain">Đúng hạn +1</span>
+          </div>
+          <div class="row gap-8 wrapflex">
+            <button class="btn btn--ghost" type="button">Lưu nháp</button>
+            <button class="btn btn--hot" type="button">Công bố điểm</button>
+            <button class="btn btn--ghost" type="button" style="margin-left:auto">Chuyển bài tiếp →</button>
+          </div>
+        </div>
+
+        <div class="card mt-16" style="display:flex;gap:12px;align-items:flex-start;background:#FFFAFC">
+          <span class="stat__icon" style="position:static;background:var(--butter-100);color:var(--warn)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></span>
+          <div>
+            <strong class="small">Gợi ý chấm nhanh</strong>
+            <p class="small muted" style="font-weight:600;margin-top:2px">Sinh viên trình bày đúng hướng. Có thể dùng nhận xét mẫu “Cần bổ sung kết luận” để phản hồi trong 1 cú nhấp.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
